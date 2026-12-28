@@ -154,28 +154,28 @@ import markdown from 'highlight.js/lib/languages/markdown'
 import 'highlight.js/styles/github-dark.css'
 import mermaid from 'mermaid'
 
-// Initialize Mermaid with custom theme matching website colors
+// Initialize Mermaid with a neutral theme matching the site's sober palette
 mermaid.initialize({ 
   startOnLoad: false,
   theme: 'base',
   themeVariables: {
-    primaryColor: '#3b82f6',        // primary-500 (blue)
-    primaryTextColor: '#fff',
-    primaryBorderColor: '#2563eb',  // primary-600
-    lineColor: '#60a5fa',           // primary-400
-    secondaryColor: '#6366f1',      // secondary-500 (indigo)
-    tertiaryColor: '#dbeafe',       // primary-100
+    primaryColor: '#f3f4f6',        // gray-100
+    primaryTextColor: '#1f2937',
+    primaryBorderColor: '#9ca3af',  // gray-400
+    lineColor: '#6b7280',           // gray-500
+    secondaryColor: '#e5e7eb',      // gray-200
+    tertiaryColor: '#f9fafb',       // gray-50
     background: '#ffffff',
-    mainBkg: '#eff6ff',             // primary-50
-    secondBkg: '#eef2ff',           // secondary-50
+    mainBkg: '#f3f4f6',             // gray-100
+    secondBkg: '#f9fafb',           // gray-50
     textColor: '#1f2937',           // gray-800
-    border1: '#bfdbfe',             // primary-200
-    border2: '#c7d2fe',             // secondary-200
-    note: '#eff6ff',
-    noteBkgColor: '#dbeafe',
-    noteTextColor: '#1e40af',       // primary-800
-    noteBorderColor: '#2563eb',     // primary-600
-    arrowheadColor: '#2563eb',
+    border1: '#d1d5db',             // gray-300
+    border2: '#e5e7eb',             // gray-200
+    note: '#f9fafb',
+    noteBkgColor: '#eff6ff',
+    noteTextColor: '#1f2937',       // gray-800
+    noteBorderColor: '#93c5fd',     // primary-300
+    arrowheadColor: '#6b7280',
     fontFamily: 'ui-sans-serif, system-ui, sans-serif',
     fontSize: '18px'
   },

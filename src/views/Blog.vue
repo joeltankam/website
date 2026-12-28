@@ -283,7 +283,7 @@
               <a 
                 href="/rss.xml" 
                 target="_blank"
-                class="inline-flex items-center gap-2 text-xs text-gray-500 hover:text-orange-600 transition-colors"
+                class="inline-flex items-center gap-2 text-xs text-gray-500 hover:text-primary-700 transition-colors"
                 title="Subscribe via RSS"
               >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
