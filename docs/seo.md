@@ -1,65 +1,19 @@
-# SEO Implementation
+# Discoverability
 
-Comprehensive SEO built-in for search engine optimization.
+## Page metadata
 
-## useSeo Composable
+[useSeo.ts](../src/composables/useSeo.ts) updates titles, descriptions, canonical URLs, Open Graph tags, and X/Twitter cards in the browser for views that use it. [BlogPost.vue](../src/views/BlogPost.vue) also supplies article metadata and structured data. The initial HTML uses defaults in [index.html](../index.html). Inspect both the original HTML and the rendered document when debugging; not every crawler runs client-side JavaScript.
 
-[`src/composables/useSeo.ts`](../src/composables/useSeo.ts) - manages meta tags dynamically.
+## Sitemap and feeds
 
-See source file for implementation details and all available options.
+| Output | Build plugin | Contents |
+| --- | --- | --- |
+| `dist/sitemap.xml` | [Sitemap plugin](../plugins/vite-plugin-sitemap.ts) | Home, About, Blog, and article URLs |
+| `dist/rss.xml` | [RSS/Atom plugin](../plugins/vite-plugin-rss.ts) | RSS 2.0 entries with title, URL, excerpt, date, and tags |
+| `dist/atom.xml` | [RSS/Atom plugin](../plugins/vite-plugin-rss.ts) | Atom 1.0 entries derived from the same posts |
 
-Automatically adds:
-- Meta tags (title, description, keywords)
-- Open Graph tags (Facebook)
-- Twitter Card tags
-- Canonical URLs
-- Schema.org JSON-LD
+The Blog page links to `/rss.xml`. The sitemap is advertised in [robots.txt](../public/robots.txt). After publishing an article, confirm its stable URL appears in all three files and check the feed in a reader. Keep [article frontmatter](content.md#articles) current because the generators use it directly.
 
-## Features
+## Share images
 
-### Meta Tags
-- Dynamic title, description, keywords per page
-- From blog post frontmatter
-- Open Graph for social sharing
-- Twitter Cards
-
-### Structured Data (JSON-LD)
-- BlogPosting schema for articles
-- Author info with social links
-- Article metadata (publish date, word count)
-- Breadcrumbs
-
-### Technical SEO
-- Semantic HTML5
-- `robots.txt` in public folder
-- `sitemap.xml` auto-generated on build
-- Canonical URLs
-- Proper heading hierarchy
-- Alt text on images
-
-## Sitemap
-
-- Plugin: [`vite-plugin-sitemap-generator.ts`](../vite-plugin-sitemap-generator.ts)
-- Generated: `dist/sitemap.xml` on build
-- Includes: All routes + blog posts
-- Config: Uses hostname from [`site.config.ts`](../site.config.ts)
-
-## OG Images
-
-See [og-image-generation.md](og-image-generation.md) for Open Graph image generation.
-
-## Testing
-
-- Build and check `dist/sitemap.xml`
-- View page source for meta tags
-- Twitter validator: https://cards-dev.twitter.com/validator
-- Facebook debugger: https://developers.facebook.com/tools/debug/
-
-## Extended Documentation
-
-See [seo-extended.md](seo-extended.md) for:
-- SEO best practices
-- Testing and monitoring tools
-- Future enhancements
-- SEO checklist for new posts
-- Additional potential improvements
+[ogImage.ts](../src/utils/ogImage.ts) selects static SVG defaults and can render an article image to a 1200 × 630 canvas using its title, excerpt, tags, and author. `/og-preview` in the dev server exercises the generator. Article data URLs are browser-generated and might not be accepted by social crawlers; test the deployed share URL before promising a rich preview.

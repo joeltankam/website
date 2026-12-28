@@ -28,7 +28,7 @@ Repository secrets required:
 
 See [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
-Process: Checkout → Node 20 setup → npm ci → Build → Deploy
+Process: check out the repository, set up Node, run `npm ci` and `npm run build`, then deploy `dist` with Wrangler.
 
 ## Domain
 
@@ -38,14 +38,12 @@ Custom domain added in Pages project → **Custom domains**.
 
 ## Environment Variables
 
-`VITE_HOSTNAME` set in:
-- GitHub Actions workflow (build time)
-- Cloudflare Pages dashboard → **Settings** → **Environment variables**
+`VITE_HOSTNAME` is set in the GitHub Actions workflow, which builds the files. Cloudflare Pages serves the uploaded output.
 
 ## URLs
 
-- Pages URL: `https://joeltankam.pages.dev`
 - Custom domain: `https://joeltankam.com`
+- Check the Pages project dashboard for the assigned `pages.dev` domain and preview URLs.
 
 ## Troubleshooting
 

@@ -1,56 +1,9 @@
-# Personal Website
+# Joël Tankam's personal website
 
-Personal website built with Vue.js 3, TailwindCSS v4, and TypeScript.
+[joeltankam.com](https://joeltankam.com) is my personal website. I write about software engineering, technology, and developer tools.
 
-## Development Setup
+[Read the blog](https://joeltankam.com/blog) · [About me](https://joeltankam.com/about) · [Subscribe via RSS](https://joeltankam.com/rss.xml)
 
-### Prerequisites
+I maintain the site and its content myself. This repository is public for reference; it is not open for public contributions.
 
-- Node.js 16+
-- npm or yarn
-
-### Installation
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-
-Development server runs at `http://localhost:5173`
-
-### Build
-
-```bash
-# Production build
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## Deployment
-
-**Cloudflare Pages**:
-- Automated deployment via GitHub Actions
-- Push to `master` → auto-deploy
-- See `docs/cloudflare-pages.md` for setup
-
-## Contributing
-
-**This is a personal blog repository.** Contributions are limited to:
-
-- ✅ Typo fixes
-- ✅ Grammar corrections
-- ✅ Bug fixes (technical issues only)
-
-**Not accepted:**
-- ❌ New blog posts
-- ❌ Design/style changes
-- ❌ Structural changes
-- ❌ Feature additions
-- ❌ Content suggestions
-
-For typos or bugs, please open an issue or submit a small pull request.
+Technical notes are in the [maintenance documentation](docs/README.md).
