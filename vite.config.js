@@ -2,8 +2,8 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import { Buffer } from 'buffer'
-import { sitemapPlugin } from './plugins/vite-plugin-sitemap'
-import rssPlugin from './plugins/vite-plugin-rss'
+import { sitemapPlugin } from './plugins/vite-plugin-sitemap.ts'
+import rssPlugin from './plugins/vite-plugin-rss.ts'
 import { siteConfig } from './site.config.ts'
 
 // https://vite.dev/config/
@@ -24,9 +24,11 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: ['buffer'],
-    esbuildOptions: {
-      define: {
-        global: 'globalThis'
+    rolldownOptions: {
+      transform: {
+        define: {
+          global: 'globalThis'
+        }
       }
     }
   },
@@ -41,13 +43,15 @@ export default defineConfig({
         pure_funcs: ['console.log', 'console.info', 'console.debug']
       }
     },
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          // Split vendor code
-          'vue-vendor': ['vue', 'vue-router'],
-          'markdown': ['marked', 'gray-matter'],
-          'syntax': ['highlight.js', 'mermaid']
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            { name: 'vue-vendor', test: /[\\/]node_modules[\\/](?:vue|vue-router|@vue)[\\/]/ },
+            { name: 'markdown', test: /[\\/]node_modules[\\/](?:marked|gray-matter)[\\/]/ },
+            { name: 'syntax', test: /[\\/]node_modules[\\/](?:highlight\.js|mermaid)[\\/]/, entriesAware: true }
+          ]
         }
       }
     },

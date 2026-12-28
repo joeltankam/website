@@ -17,7 +17,7 @@ interface SitemapPage {
 
 async function getPostsFromFileSystem(): Promise<Array<{ slug: string; frontmatter: any }>> {
   try {
-    const postsDir = resolve(__dirname, '../src/posts')
+    const postsDir = resolve(import.meta.dirname, '../src/posts')
     const files = readdirSync(postsDir).filter(file => file.endsWith('.md'))
     
     const posts = files.map(file => {

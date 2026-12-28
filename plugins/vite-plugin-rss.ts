@@ -1,4 +1,4 @@
-import { Plugin } from 'vite'
+import type { Plugin } from 'vite'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -28,7 +28,7 @@ export default function rssPlugin(options: RssPluginOptions): Plugin {
 
 async function getPostsFromFileSystem(hostname: string): Promise<Array<RssItem>> {
   try {
-    const postsDir = path.resolve(__dirname, '../src/posts')
+    const postsDir = path.resolve(import.meta.dirname, '../src/posts')
     const files = fs.readdirSync(postsDir).filter(file => file.endsWith('.md'))
     
     const posts = files.map(file => {

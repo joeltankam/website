@@ -1,6 +1,6 @@
 # Development
 
-The site uses Vue, TypeScript, Vite, and Tailwind CSS. Match the Node version in the [deployment workflow](../.github/workflows/deploy.yml) and use npm with the checked-in lockfile.
+The site uses Vue, TypeScript, Vite, and Tailwind CSS. Use Node.js 26 LTS as specified in [.node-version](../.node-version), and use npm with the checked-in lockfile. The [deployment workflow](../.github/workflows/deploy.yml) reads the same Node version file.
 
 ```sh
 npm ci
