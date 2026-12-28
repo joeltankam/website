@@ -16,4 +16,6 @@ The Blog page links to `/rss.xml`. The sitemap is advertised in [robots.txt](../
 
 ## Share images
 
-[ogImage.ts](../src/utils/ogImage.ts) selects static SVG defaults and can render an article image to a 1200 × 630 canvas using its title, excerpt, tags, and author. `/og-preview` in the dev server exercises the generator. Article data URLs are browser-generated and might not be accepted by social crawlers; test the deployed share URL before promising a rich preview.
+The [Home](../public/og-default.svg), [Blog](../public/og-blog.svg), and [About](../public/og-about.svg) cards are static SVGs. [ogImage.ts](../src/utils/ogImage.ts) renders matching 1200 × 630 article cards from the title, excerpt, tags, author, and date. Long titles and excerpts end with an ellipsis, and tags stop when the row fills.
+
+Open `/og-preview` on the dev server to compare the page cards, review any local posts, or try long copy in the custom generator. Article data URLs are browser-generated and might not be accepted by social crawlers; test the deployed share URL before promising a rich preview.
