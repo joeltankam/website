@@ -1,12 +1,12 @@
 <template>
   <div class="newsletter-signup">
     <div 
-      class="border border-gray-200 rounded-lg p-4 bg-gray-50 sm:p-5"
+      class="border border-primary-100 rounded-lg p-4 bg-primary-50/60 sm:p-5"
       :class="{ 'opacity-75': isSubmitting }"
     >
       <!-- Success State -->
       <div v-if="isSuccess" class="text-center">
-        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-2">
+        <div class="w-10 h-10 bg-primary-100 text-primary-700 rounded-full flex items-center justify-center mx-auto mb-2">
           <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
           </svg>
@@ -18,7 +18,7 @@
       <!-- Signup Form -->
       <div v-else>
         <div class="flex items-start gap-2 mb-3">
-          <div class="w-7 h-7 bg-gray-200 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
+          <div class="w-7 h-7 bg-primary-100 text-primary-700 rounded flex items-center justify-center flex-shrink-0 mt-0.5">
             <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>

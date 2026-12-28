@@ -1,7 +1,7 @@
 <template>
-  <header class="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b border-primary-100 bg-white/95 backdrop-blur">
     <nav class="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6" aria-label="Main">
-      <router-link to="/" class="font-semibold text-gray-900 hover:text-primary-700">
+      <router-link to="/" class="bg-gradient-to-r from-primary-700 to-secondary-700 bg-clip-text font-semibold text-transparent">
         {{ siteConfig.author }}
       </router-link>
       <ul class="flex items-center gap-1 text-sm sm:gap-2 sm:text-base">
@@ -9,7 +9,7 @@
           <router-link
             :to="link.to"
             class="rounded-md px-3 py-2 transition-colors"
-            :class="isActive(link) ? 'font-medium text-primary-700' : 'text-gray-600 hover:text-gray-900'"
+            :class="isActive(link) ? 'bg-primary-50 font-medium text-primary-800' : 'text-gray-600 hover:bg-primary-50/60 hover:text-primary-800'"
             :aria-current="isActive(link) ? 'page' : undefined"
           >
             {{ link.label }}

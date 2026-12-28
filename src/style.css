@@ -2,7 +2,7 @@
 
 @layer base {
   body {
-    @apply bg-white text-gray-800 antialiased sm:bg-slate-50;
+    @apply bg-white text-gray-800 antialiased sm:bg-gradient-to-br sm:from-primary-50 sm:via-slate-50 sm:to-secondary-50;
   }
 
   #app {
@@ -31,12 +31,17 @@
     @apply mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10;
   }
 
+  /* Articles: wider reading column. */
+  .page-article {
+    @apply mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10;
+  }
+
   .page-wide {
     @apply mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10;
   }
 
   .page-title {
-    @apply text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl;
+    @apply text-3xl font-bold tracking-tight text-primary-900 sm:text-4xl;
   }
 
   .section-title {
@@ -45,18 +50,18 @@
 
   /* Card from the sm breakpoint; plain full-width content on phones. */
   .surface {
-    @apply sm:rounded-xl sm:border sm:border-gray-200 sm:bg-white sm:p-8 lg:p-10;
+    @apply sm:rounded-xl sm:border sm:border-primary-100 sm:bg-white sm:p-8 sm:shadow-sm lg:p-10;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-800 sm:text-base;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary-700 to-secondary-700 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:from-primary-800 hover:to-secondary-800 sm:text-base;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-800 transition-colors hover:border-gray-400 hover:bg-gray-50 sm:text-base;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-primary-200 bg-white px-5 py-2.5 text-sm font-medium text-primary-800 transition-colors hover:border-primary-400 hover:bg-primary-50 sm:text-base;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700;
+    @apply inline-flex items-center rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-800;
   }
 }

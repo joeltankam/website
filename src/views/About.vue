@@ -3,12 +3,6 @@
 
     <!-- Main Content -->
     <div class="page">
-      <!-- Breadcrumb -->
-      <Breadcrumb 
-        :items="breadcrumbItems"
-        class="mb-4"
-      />
-      
       <!-- Hero Section -->
       <div class="surface mb-10 sm:mb-8">
         <h1 class="page-title mb-6">
@@ -226,7 +220,6 @@ import { useRoute } from 'vue-router'
 import { useSeo } from '../composables/useSeo'
 import { getOGImage } from '../utils/ogImage'
 import { siteConfig } from '../../site.config.ts'
-import Breadcrumb from '../components/Breadcrumb.vue'
 
 const route = useRoute()
 
@@ -241,11 +234,6 @@ const yearsOfExperience = computed(() => {
   return Math.floor(years)
 })
 
-// Breadcrumb navigation
-const breadcrumbItems = computed(() => [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about', active: true }
-])
 
 // SEO meta tags for about page
 const seoMeta = computed(() => {

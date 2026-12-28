@@ -26,16 +26,9 @@
     </div>
 
     <!-- Post Content -->
-    <div v-else class="page">
-      <!-- Breadcrumb -->
-      <Breadcrumb 
-        v-if="post"
-        :items="breadcrumbItems"
-        class="mb-4"
-      />
-      
+    <div v-else class="page-article">
       <article 
-        class="sm:overflow-hidden sm:rounded-xl sm:border sm:border-gray-200 sm:bg-white"
+        class="sm:overflow-hidden sm:rounded-xl sm:border sm:border-primary-100 sm:bg-white sm:shadow-sm"
         itemscope 
         itemtype="https://schema.org/BlogPosting"
       >
@@ -53,7 +46,7 @@
             </div>
             
             <h1 
-              class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4 leading-tight"
+              class="text-3xl sm:text-4xl font-bold tracking-tight text-primary-900 mb-4 leading-tight"
               itemprop="headline"
             >
               {{ post.frontmatter.title }}
@@ -139,7 +132,6 @@ import { getPostBySlug, generateShareUrl, type BlogPost } from '../utils/blog'
 import { useSeo } from '../composables/useSeo'
 import { getOGImage } from '../utils/ogImage'
 import { siteConfig } from '../../site.config.ts'
-import Breadcrumb from '../components/Breadcrumb.vue'
 import Comments from '../components/Comments.vue'
 import Newsletter from '../components/Newsletter.vue'
 import hljs from 'highlight.js/lib/core'
@@ -154,23 +146,23 @@ import markdown from 'highlight.js/lib/languages/markdown'
 import 'highlight.js/styles/github-dark.css'
 import mermaid from 'mermaid'
 
-// Initialize Mermaid with a neutral theme matching the site's sober palette
+// Initialize Mermaid with a light theme matching the site's palette
 mermaid.initialize({ 
   startOnLoad: false,
   theme: 'base',
   themeVariables: {
-    primaryColor: '#f3f4f6',        // gray-100
+    primaryColor: '#eff6ff',        // primary-50
     primaryTextColor: '#1f2937',
-    primaryBorderColor: '#9ca3af',  // gray-400
+    primaryBorderColor: '#93c5fd',  // primary-300
     lineColor: '#6b7280',           // gray-500
-    secondaryColor: '#e5e7eb',      // gray-200
+    secondaryColor: '#eef2ff',      // secondary-50
     tertiaryColor: '#f9fafb',       // gray-50
     background: '#ffffff',
-    mainBkg: '#f3f4f6',             // gray-100
+    mainBkg: '#eff6ff',             // primary-50
     secondBkg: '#f9fafb',           // gray-50
     textColor: '#1f2937',           // gray-800
-    border1: '#d1d5db',             // gray-300
-    border2: '#e5e7eb',             // gray-200
+    border1: '#93c5fd',             // primary-300
+    border2: '#c7d2fe',             // secondary-200
     note: '#f9fafb',
     noteBkgColor: '#eff6ff',
     noteTextColor: '#1f2937',       // gray-800
@@ -243,16 +235,6 @@ const seoMeta = computed(() => {
 // Apply SEO
 const { addStructuredData } = useSeo(seoMeta)
 
-// Breadcrumb navigation
-const breadcrumbItems = computed(() => {
-  if (!post.value) return []
-  
-  return [
-    { label: 'Home', to: '/' },
-    { label: 'Blog', to: '/blog' },
-    { label: post.value.frontmatter.title, to: route.fullPath, active: true }
-  ]
-})
 
 const socialPlatforms = [
   {

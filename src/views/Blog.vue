@@ -1,10 +1,6 @@
 <template>
   <div class="flex-1">
     <div class="page-wide">
-      <Breadcrumb
-        :items="breadcrumbItems"
-        class="mb-4"
-      />
       <header class="mb-6 sm:mb-8">
         <h1 class="page-title">Blog</h1>
         <p class="mt-2 text-base text-gray-600 sm:text-lg">Notes on software engineering, technology, and all the good stuff.</p>
@@ -331,7 +327,6 @@ import { getAllPosts, type BlogPost } from '../utils/blog'
 import { useSeo } from '../composables/useSeo'
 import { getOGImage } from '../utils/ogImage'
 import { siteConfig } from '../../site.config.ts'
-import Breadcrumb from '../components/Breadcrumb.vue'
 import Pagination from '../components/Pagination.vue'
 import Newsletter from '../components/Newsletter.vue'
 
@@ -429,11 +424,6 @@ const seoMeta = computed(() => {
 
 useSeo(seoMeta)
 
-// Breadcrumb navigation
-const breadcrumbItems = computed(() => [
-  { label: 'Home', to: '/' },
-  { label: 'Blog', to: '/blog', active: true }
-])
 
 const handlePageChange = (page: number) => {
   currentPage.value = page

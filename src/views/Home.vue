@@ -4,13 +4,13 @@
     <div id="particles-js" class="absolute inset-0 hidden sm:block" aria-hidden="true"></div>
 
     <div class="relative z-10 mx-auto w-full max-w-5xl sm:px-6 sm:py-16">
-      <section class="bg-white px-4 py-8 sm:rounded-xl sm:border sm:border-gray-200 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+      <section class="bg-white px-4 py-8 sm:rounded-xl sm:border sm:border-primary-100 sm:shadow-sm sm:px-12 sm:py-14 lg:px-16 lg:py-16">
         <p class="text-base font-medium text-primary-700 sm:text-lg">Hi, I'm</p>
-        <h1 class="mt-1 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
+        <h1 class="mt-1 bg-gradient-to-r from-primary-700 to-secondary-700 bg-clip-text pb-1 text-4xl font-bold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
           {{ siteConfig.author }}
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-gray-700 sm:text-xl">
-          I'm a Software Engineer currently based in <span class="font-semibold text-gray-900">Paris, France</span>.
+          I'm a Software Engineer currently based in <span class="font-semibold text-primary-700">Paris, France</span>.
           I mostly work on scalable systems and developer tools, with a little passion for the .NET ecosystem.
           I've also spent some time raging on JavaScript quirks and promoting TypeScript supremacy.
           On my blog, I write about software engineering, technology, and all the good stuff — hopefully you'll find my posts interesting.
@@ -30,9 +30,9 @@
           <router-link to="/about" class="btn-secondary">About me</router-link>
         </div>
 
-        <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-gray-200 pt-6 text-sm text-gray-600 sm:text-base">
+        <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-primary-100 pt-6 text-sm text-gray-600 sm:text-base">
           <li v-for="link in socialLinks" :key="link.label">
-            <a :href="link.href" target="_blank" rel="me noopener noreferrer" class="inline-flex items-center gap-2 hover:text-gray-900">
+            <a :href="link.href" target="_blank" rel="me noopener noreferrer" class="inline-flex items-center gap-2 hover:text-primary-700">
               <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path :d="link.icon" /></svg>
               <span><span class="sr-only">{{ link.label }}: </span>{{ link.handle }}</span>
             </a>
@@ -77,7 +77,7 @@ const seoMeta = computed(() => {
 useSeo(seoMeta)
 
 onMounted(() => {
-  const particleColor = '#94a3b8'
+  const particleColor = '#60a5fa' // primary-400
   
   const isSmallScreen = window.matchMedia('(max-width: 640px)').matches
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
