@@ -1,6 +1,6 @@
 # Cloudflare Pages Deployment
 
-GitHub Actions deploys automatically when a push to `master` touches site source, public assets, build plugins, build or dependency configuration, or the deployment workflow itself. Documentation, agent guidance, and standalone lint configuration do not trigger deployment on their own.
+Every push to `master` runs the content checks and builds the site. After a successful build, GitHub Actions deploys automatically only if the push touched site source, public assets, build plugins, build or dependency configuration, or the deployment workflow itself. Documentation, agent guidance, and standalone lint configuration do not trigger deployment on their own.
 
 To deploy manually, open **Actions → Deploy to Cloudflare Pages → Run workflow** and select `master`.
 
@@ -33,7 +33,7 @@ See [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
 Process: check out the repository, set up Node, run `npm ci` and `npm run build`, then deploy `dist` with Wrangler.
 
-Update the workflow's path filter when adding or moving a production build input. Changes to `package.json` or `package-lock.json` trigger deployment because build dependencies are installed from them.
+Update the workflow's deployment change check when adding or moving a production build input. Changes to `package.json` or `package-lock.json` trigger deployment because build dependencies are installed from them.
 
 ## Domain
 

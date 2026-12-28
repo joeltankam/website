@@ -4,30 +4,15 @@ on:
   push:
     branches:
       - master
-    paths:
-      - 'src/**'
-      - '!src/**/AGENTS.md'
-      - 'public/**'
-      - 'plugins/**'
-      - 'index.html'
-      - 'tailwind.css'
-      - 'site.config.ts'
-      - 'vite.config.js'
-      - 'tsconfig.json'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.node-version'
-      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       deployments: write
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -46,7 +31,37 @@ jobs:
         env:
           VITE_HOSTNAME: https://joeltankam.com
 
+      - name: Check for deployment changes
+        if: github.event_name == 'push'
+        id: deployment-changes
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="$BEFORE"
+          if [[ "$base" == 0000000000000000000000000000000000000000 ]]; then
+            base="$(git hash-object -t tree -w --stdin </dev/null)"
+          elif ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$base"
+          fi
+
+          if git diff --quiet --no-renames "$base" HEAD -- \
+            src/ ':(glob,exclude)src/**/AGENTS.md' public/ plugins/ \
+            index.html tailwind.css site.config.ts vite.config.js tsconfig.json \
+            package.json package-lock.json .node-version .github/workflows/deploy.yml; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            if [[ "$status" != 1 ]]; then
+              exit "$status"
+            fi
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Deploy to Cloudflare Pages
+        if: >-
+          github.ref == 'refs/heads/master' &&
+          (github.event_name == 'workflow_dispatch' || steps.deployment-changes.outputs.changed == 'true')
         uses: cloudflare/wrangler-action@v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
