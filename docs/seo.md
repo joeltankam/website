@@ -18,4 +18,6 @@ The Blog page links to `/rss.xml`. The sitemap is advertised in [robots.txt](../
 
 The [Home](../public/og-default.svg), [Blog](../public/og-blog.svg), and [About](../public/og-about.svg) cards are static SVGs. [ogImage.ts](../src/utils/ogImage.ts) renders matching 1200 × 630 article cards from the title, excerpt, tags, author, and date. Long titles and excerpts end with an ellipsis, and tags stop when the row fills.
 
+The cards echo the [homepage's animated particles](../src/views/Home.vue) with a still constellation that fades toward the text. Keep the motif inline in the SVGs and the canvas renderer so the cards render without loading the homepage script or a separate image.
+
 Open `/og-preview` on the dev server to compare the page cards, review any local posts, or try long copy in the custom generator. Article data URLs are browser-generated and might not be accepted by social crawlers; test the deployed share URL before promising a rich preview.

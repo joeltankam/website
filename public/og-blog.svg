@@ -2,16 +2,17 @@
   <title id="title">Blog</title>
   <desc id="description">Articles on software engineering and technology by Joël Tankam.</desc>
   <defs>
-    <clipPath id="frame">
-      <rect x="32" y="32" width="1136" height="566" rx="22"/>
-    </clipPath>
+    <linearGradient id="constellation" gradientUnits="userSpaceOnUse" x1="842" x2="1148" y1="0" y2="0">
+      <stop stop-color="#60a5fa" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity=".56"/>
+    </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="#f3f5fa"/>
   <rect x="32" y="32" width="1136" height="566" rx="22" fill="#fff" stroke="#dce2ef"/>
-  <g clip-path="url(#frame)" fill="none" stroke="#e9edf8" stroke-width="2">
-    <circle cx="1195" cy="315" r="160"/>
-    <circle cx="1195" cy="315" r="225"/>
-    <circle cx="1195" cy="315" r="290"/>
+  <g fill="none" stroke="url(#constellation)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path stroke-width="1.5" opacity=".72" d="M954 174L1067 158 1143 212 1088 293 1148 347 1134 430 1057 476 972 441 892 396 M954 174L897 238 963 310 892 396 M954 174L1021 243 1067 158 M897 238L1021 243 1088 293 1035 368 1148 347 M1021 243L963 310 1035 368 972 441 M1035 368L1134 430"/>
+    <path stroke-width="8" d="M954 174h.01 M1067 158h.01 M1143 212h.01 M1021 243h.01 M897 238h.01 M963 310h.01 M1088 293h.01 M1148 347h.01 M1035 368h.01 M892 396h.01 M972 441h.01 M1134 430h.01 M1057 476h.01"/>
+    <path stroke-width="4" d="M878 187h.01 M1104 236h.01 M1006 304h.01 M1060 419h.01 M1114 484h.01"/>
   </g>
   <g font-family="system-ui, sans-serif">
     <rect x="80" y="76" width="52" height="52" rx="12" fill="#3348a3"/>

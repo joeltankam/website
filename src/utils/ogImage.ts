@@ -11,6 +11,26 @@ export interface OGImageOptions {
 
 const fontFamily = 'system-ui, sans-serif'
 
+function drawConstellation(ctx: CanvasRenderingContext2D) {
+  const fade = ctx.createLinearGradient(842, 0, 1148, 0)
+  fade.addColorStop(0, 'rgba(96, 165, 250, .06)')
+  fade.addColorStop(1, 'rgba(96, 165, 250, .56)')
+
+  ctx.save()
+  ctx.strokeStyle = fade
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.globalAlpha = .72
+  ctx.lineWidth = 1.5
+  ctx.stroke(new Path2D('M954 174L1067 158 1143 212 1088 293 1148 347 1134 430 1057 476 972 441 892 396 M954 174L897 238 963 310 892 396 M954 174L1021 243 1067 158 M897 238L1021 243 1088 293 1035 368 1148 347 M1021 243L963 310 1035 368 972 441 M1035 368L1134 430'))
+  ctx.globalAlpha = 1
+  ctx.lineWidth = 8
+  ctx.stroke(new Path2D('M954 174h.01 M1067 158h.01 M1143 212h.01 M1021 243h.01 M897 238h.01 M963 310h.01 M1088 293h.01 M1148 347h.01 M1035 368h.01 M892 396h.01 M972 441h.01 M1134 430h.01 M1057 476h.01'))
+  ctx.lineWidth = 4
+  ctx.stroke(new Path2D('M878 187h.01 M1104 236h.01 M1006 304h.01 M1060 419h.01 M1114 484h.01'))
+  ctx.restore()
+}
+
 function fitText(ctx: CanvasRenderingContext2D, text: string, width: number, truncated = false): string {
   if (!truncated && ctx.measureText(text).width <= width) return text
 
@@ -68,18 +88,9 @@ export function generateOGImage(options: OGImageOptions): string {
   frame.roundRect(32, 32, 1136, 566, 22)
   ctx.fillStyle = '#fff'
   ctx.fill(frame)
-  ctx.save()
-  ctx.clip(frame)
-  ctx.strokeStyle = '#e9edf8'
-  ctx.lineWidth = 2
-  for (const radius of [160, 225, 290]) {
-    ctx.beginPath()
-    ctx.arc(1195, 315, radius, 0, Math.PI * 2)
-    ctx.stroke()
-  }
-  ctx.restore()
   ctx.strokeStyle = border
   ctx.stroke(frame)
+  drawConstellation(ctx)
 
   ctx.fillStyle = accent
   ctx.beginPath()
