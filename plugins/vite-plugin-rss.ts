@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite'
 import fs from 'fs'
 import path from 'path'
-import matter from 'gray-matter'
+import { readPostFrontmatter } from './post-frontmatter.ts'
 import { siteConfig } from '../site.config.ts'
 
 interface RssItem {
@@ -28,14 +28,7 @@ export default function rssPlugin(options: RssPluginOptions): Plugin {
 
 async function getPostsFromFileSystem(hostname: string): Promise<Array<RssItem>> {
   try {
-    const postsDir = path.resolve(import.meta.dirname, '../src/posts')
-    const files = fs.readdirSync(postsDir).filter(file => file.endsWith('.md'))
-    
-    const posts = files.map(file => {
-      const filePath = path.join(postsDir, file)
-      const content = fs.readFileSync(filePath, 'utf-8')
-      const { data } = matter(content)
-      const slug = file.replace(/\.md$/, '')
+    const posts = readPostFrontmatter().map(({ slug, data }) => {
       return {
         title: data.title || 'Untitled',
         link: `${hostname}/post/${slug}`,

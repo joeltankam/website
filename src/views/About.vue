@@ -223,43 +223,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref } from 'vue'
 import { useSeo } from '../composables/useSeo'
-import { getOGImage } from '../utils/ogImage'
+import { pageSeo } from '../utils/seo'
 import { siteConfig } from '../../site.config.ts'
-
-const route = useRoute()
 
 // Zoom modal state
 const showZoomedImage = ref(false)
 
-// Calculate years of experience from August 2018 to now
-const yearsOfExperience = computed(() => {
-  const startDate = new Date('2018-08-01')
-  const now = new Date()
-  const years = (now.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 365.25)
-  return Math.floor(years)
-})
-
-
-// SEO meta tags for about page
-const seoMeta = computed(() => {
-  const baseUrl = window.location.origin
-  const currentUrl = `${baseUrl}${route.fullPath}`
-  
-  return {
-    title: `About | ${siteConfig.author} - Software Engineer`,
-    description: `Software Engineer with ${yearsOfExperience.value}+ years of experience in distributed systems, cloud architecture, and software development. Specializing in .NET, microservices, and real-time data processing.`,
-    keywords: ['about', siteConfig.author, 'software engineer', 'distributed systems', '.NET', 'cloud architecture', 'Paris', 'resume', 'CV'],
-    author: siteConfig.author,
-    url: currentUrl,
-    image: getOGImage('about'),
-    type: 'website' as const
-  }
-})
-
-useSeo(seoMeta)
+useSeo(pageSeo.about)
 </script>
 
 <style scoped>

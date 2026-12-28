@@ -192,24 +192,3 @@ export function generateBlogPostOGImage(post: BlogPost): string {
     tags: post.frontmatter.tags
   })
 }
-
-/**
- * Get the appropriate OG image for a page
- */
-export function getOGImage(type: 'home' | 'blog' | 'about' | 'post', post?: BlogPost): string {
-  const baseUrl = window.location.origin
-  
-  switch (type) {
-    case 'home':
-      return `${baseUrl}/og-default.svg`
-    case 'blog':
-      return `${baseUrl}/og-blog.svg`
-    case 'about':
-      return `${baseUrl}/og-about.svg`
-    case 'post':
-      // Generate dynamic OG image for blog posts
-      return post ? generateBlogPostOGImage(post) : `${baseUrl}/og-default.svg`
-    default:
-      return `${baseUrl}/og-default.svg`
-  }
-}

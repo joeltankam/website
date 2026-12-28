@@ -2,7 +2,9 @@
 
 ## Page metadata
 
-[useSeo.ts](../src/composables/useSeo.ts) updates titles, descriptions, canonical URLs, Open Graph tags, and X/Twitter cards in the browser for views that use it. [BlogPost.vue](../src/views/BlogPost.vue) also supplies article metadata and structured data. The initial HTML uses defaults in [index.html](../index.html). Inspect both the original HTML and the rendered document when debugging; not every crawler runs client-side JavaScript.
+The [SEO build plugin](../plugins/vite-plugin-seo.ts) writes route-specific HTML for Home, About, Blog, Privacy, and each article. Titles, descriptions, canonical URLs, and social tags are available before JavaScript runs. Cloudflare Pages serves files such as `about.html` at `/about`, so public URLs are unchanged.
+
+[seo.ts](../src/utils/seo.ts) defines the metadata for both the build and [client-side navigation](../src/composables/useSeo.ts). Canonical and share URLs use the configured production hostname. [BlogPost.vue](../src/views/BlogPost.vue) also adds article structured data in the browser.
 
 ## Sitemap and feeds
 
@@ -16,8 +18,8 @@ The Blog page links to `/rss.xml`. The sitemap is advertised in [robots.txt](../
 
 ## Share images
 
-The [Home](../public/og-default.svg), [Blog](../public/og-blog.svg), and [About](../public/og-about.svg) cards are static SVGs. [ogImage.ts](../src/utils/ogImage.ts) renders matching 1200 × 630 article cards from the title, excerpt, tags, author, and date. Long titles and excerpts end with an ellipsis, and tags stop when the row fills.
+The [Home](../public/og-default.svg), [Blog](../public/og-blog.svg), and [About](../public/og-about.svg) SVGs are the source for 1200 × 630 PNGs generated during the build. Open Graph and X tags point to the PNGs over HTTPS. Articles have their own share title and description and use the Blog PNG, which crawlers can fetch without JavaScript.
 
 The cards echo the [homepage's animated particles](../src/views/Home.vue) with a still constellation that fades toward the text. Keep the motif inline in the SVGs and the canvas renderer so the cards render without loading the homepage script or a separate image.
 
-Open `/og-preview` on the dev server to compare the page cards, review any local posts, or try long copy in the custom generator. Article data URLs are browser-generated and might not be accepted by social crawlers; test the deployed share URL before promising a rich preview.
+Open `/og-preview` on the dev server to compare the page cards or try article copy in the [canvas generator](../src/utils/ogImage.ts). Those custom article images are preview-only. To verify a production share, inspect the raw HTML and fetch its `og:image` URL rather than checking only the rendered document.

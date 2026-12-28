@@ -1,8 +1,5 @@
 import type { Plugin } from 'vite'
-import { writeFileSync } from 'fs'
-import { resolve, join } from 'path'
-import { readdirSync, readFileSync } from 'fs'
-import matter from 'gray-matter'
+import { readPostFrontmatter } from './post-frontmatter.ts'
 
 interface SitemapOptions {
   hostname: string
@@ -15,25 +12,10 @@ interface SitemapPage {
   changefreq: string
 }
 
-async function getPostsFromFileSystem(): Promise<Array<{ slug: string; frontmatter: any }>> {
+function getPostsFromFileSystem() {
   try {
-    const postsDir = resolve(import.meta.dirname, '../src/posts')
-    const files = readdirSync(postsDir).filter(file => file.endsWith('.md'))
-    
-    const posts = files.map(file => {
-      const filePath = join(postsDir, file)
-      const content = readFileSync(filePath, 'utf-8')
-      const { data } = matter(content)
-      const slug = file.replace('.md', '')
-      
-      return {
-        slug,
-        frontmatter: data
-      }
-    })
-    
-    return posts.sort((a, b) => 
-      new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+    return readPostFrontmatter().sort((a, b) =>
+      new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
     )
   } catch (error) {
     console.error('Error reading posts:', error)
@@ -47,7 +29,7 @@ export function sitemapPlugin(options: SitemapOptions): Plugin {
     apply: 'build',
     async closeBundle() {
       const { hostname } = options
-      const posts = await getPostsFromFileSystem()
+      const posts = getPostsFromFileSystem()
       
       const staticPages: SitemapPage[] = [
         { path: '/', priority: '1.0', changefreq: 'monthly' },
@@ -55,9 +37,9 @@ export function sitemapPlugin(options: SitemapOptions): Plugin {
         { path: '/blog', priority: '0.9', changefreq: 'weekly' }
       ]
       
-      const postPages: SitemapPage[] = posts.map((post: any) => ({
+      const postPages: SitemapPage[] = posts.map(post => ({
         path: `/post/${post.slug}`,
-        lastmod: post.frontmatter.date,
+        lastmod: new Date(post.data.date).toISOString().slice(0, 10),
         priority: '0.8',
         changefreq: 'monthly'
       }))
@@ -67,8 +49,7 @@ export function sitemapPlugin(options: SitemapOptions): Plugin {
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allPages.map(page => `  <url>
-    <loc>${hostname}${page.path}</loc>
-    ${page.lastmod ? `<lastmod>${page.lastmod}</lastmod>` : `<lastmod>${new Date().toISOString().split('T')[0]}</lastmod>`}
+    <loc>${hostname}${page.path}</loc>${page.lastmod ? `\n    <lastmod>${page.lastmod}</lastmod>` : ''}
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`).join('\n')}

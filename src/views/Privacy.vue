@@ -126,21 +126,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { useSeo, type SeoMetaTags } from '../composables/useSeo'
+import { useSeo } from '../composables/useSeo'
+import { pageSeo } from '../utils/seo'
 
-const seoTags = ref<SeoMetaTags | null>(null)
-
-onMounted(() => {
-  seoTags.value = {
-    title: 'Privacy Policy',
-    description: 'Privacy policy for this blog. Learn about how we collect, use, and protect your personal data.',
-    type: 'website',
-    url: window.location.href
-  }
-})
-
-useSeo(seoTags)
+useSeo(pageSeo.privacy)
 </script>
 
 <style scoped>

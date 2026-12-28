@@ -177,10 +177,9 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted, nextTick, computed } from 'vue'
-import { useRoute } from 'vue-router'
 import { getPostBySlug, generateShareUrl, type BlogPost } from '../utils/blog'
 import { useSeo } from '../composables/useSeo'
-import { getOGImage } from '../utils/ogImage'
+import { getPostSeo, siteUrl } from '../utils/seo'
 import { siteConfig } from '../../site.config.ts'
 import Comments from '../components/Comments.vue'
 import Newsletter from '../components/Newsletter.vue'
@@ -253,7 +252,6 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const route = useRoute()
 const post = ref<BlogPost | null>(null)
 const loading = ref(true)
 const contentRef = ref<HTMLElement | null>(null)
@@ -280,28 +278,9 @@ const updateActiveHeading = () => {
 }
 
 // Computed current URL
-const currentUrl = computed(() => {
-  const baseUrl = window.location.origin
-  return `${baseUrl}${route.fullPath}`
-})
-
 // SEO meta tags
-const seoMeta = computed(() => {
-  if (!post.value) return null
-  
-  return {
-    title: `${post.value.frontmatter.title} | ${siteConfig.author}`,
-    description: post.value.frontmatter.excerpt,
-    keywords: post.value.frontmatter.tags,
-    author: siteConfig.author,
-    url: currentUrl.value,
-    image: getOGImage('post', post.value),
-    type: 'article' as const,
-    publishedTime: new Date(post.value.frontmatter.date).toISOString(),
-    tags: post.value.frontmatter.tags,
-    section: 'Technology'
-  }
-})
+const seoMeta = computed(() => post.value ? getPostSeo(post.value.slug, post.value.frontmatter) : null)
+const currentUrl = computed(() => seoMeta.value ? siteUrl(seoMeta.value.path) : '')
 
 // Apply SEO
 const { addStructuredData } = useSeo(seoMeta)
@@ -327,18 +306,20 @@ const socialPlatforms = [
 
 const loadPost = async () => {
   loading.value = true
+  addStructuredData(null)
   try {
     post.value = await getPostBySlug(props.slug)
     
     // Add structured data for SEO
     if (post.value) {
-      const baseUrl = window.location.origin
+      const baseUrl = siteUrl('/')
       
       addStructuredData({
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         headline: post.value.frontmatter.title,
         description: post.value.frontmatter.excerpt,
+        image: seoMeta.value ? siteUrl(`/${seoMeta.value.card.filename}.png`) : undefined,
         author: {
           '@type': 'Person',
           name: siteConfig.author,

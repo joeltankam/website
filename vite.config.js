@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { Buffer } from 'buffer'
 import { sitemapPlugin } from './plugins/vite-plugin-sitemap.ts'
 import rssPlugin from './plugins/vite-plugin-rss.ts'
+import { seoPlugin } from './plugins/vite-plugin-seo.ts'
 import { siteConfig } from './site.config.ts'
 
 // https://vite.dev/config/
@@ -11,6 +12,7 @@ export default defineConfig({
   plugins: [
     vue(),
     tailwindcss(),
+    seoPlugin(),
     sitemapPlugin({ hostname: siteConfig.hostname }),
     rssPlugin({ hostname: siteConfig.hostname })
   ],

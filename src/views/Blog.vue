@@ -325,8 +325,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getAllPosts, type BlogPost } from '../utils/blog'
 import { useSeo } from '../composables/useSeo'
-import { getOGImage } from '../utils/ogImage'
-import { siteConfig } from '../../site.config.ts'
+import { pageSeo, siteUrl } from '../utils/seo'
 import Pagination from '../components/Pagination.vue'
 import Newsletter from '../components/Newsletter.vue'
 
@@ -397,8 +396,7 @@ const paginatedPosts = computed(() => {
 
 // SEO meta tags for blog listing page
 const seoMeta = computed(() => {
-  const baseUrl = window.location.origin
-  const currentUrl = `${baseUrl}${route.fullPath.split('?')[0]}`
+  const currentUrl = siteUrl(pageSeo.blog.path)
   
   // Add pagination URLs for SEO
   const prevUrl = currentPage.value > 1 
@@ -410,13 +408,7 @@ const seoMeta = computed(() => {
     : undefined
   
   return {
-    title: `Blog | ${siteConfig.author} - Software Engineering & Technology`,
-    description: siteConfig.description,
-    keywords: ['blog', 'software engineering', 'software development', 'vue.js', 'typescript', 'dotnet', 'technology'],
-    author: siteConfig.author,
-    url: currentUrl,
-    image: getOGImage('blog'),
-    type: 'website' as const,
+    ...pageSeo.blog,
     prevUrl,
     nextUrl
   }
