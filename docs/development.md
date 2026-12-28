@@ -20,7 +20,7 @@ The dev server defaults to `http://localhost:5173`. The production preview serve
 
 VS Code offers the [workspace extension recommendations](../.vscode/extensions.json), including EditorConfig and markdownlint. [`.editorconfig`](../.editorconfig) defines editor defaults, and [`.gitattributes`](../.gitattributes) normalizes text to LF in Git.
 
-Shared agent guidance lives in [AGENTS.md](../AGENTS.md), with more specific [site source guidance](../src/AGENTS.md). [CLAUDE.md](../CLAUDE.md) and [Claude's scoped rule](../.claude/rules/site.md) import these files. [Copilot's repository instructions](../.github/copilot-instructions.md) and [scoped instructions](../.github/instructions/site.instructions.md) point to the same guidance.
+See the [repository map](repository.md) for code entry points and how each agent loads its instructions.
 
 ## Advisory content checks
 
