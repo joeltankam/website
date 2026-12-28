@@ -1,51 +1,24 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-100">
-    <!-- Navigation Header -->
-    <header class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-primary-100 sticky top-0 z-10 transition-all duration-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
-        <div class="flex items-center justify-between">
-          <router-link 
-            to="/blog" 
-            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-            <span>Back to Blog</span>
-          </router-link>
-          
-          <!-- Dynamic content that appears when scrolled -->
-          <div 
-            v-if="post && isScrolled"
-            class="text-right flex-1 mx-4 overflow-hidden transition-all duration-200"
-          >
-            <h2 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent truncate">
-              {{ post.frontmatter.title }}
-            </h2>
-            <p class="text-sm text-gray-500">{{ formatDate(post.frontmatter.date) }}</p>
-          </div>
-        </div>
-      </div>
-    </header>
+  <div class="flex-1">
 
     <!-- Loading State -->
-    <div v-if="loading" class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <div v-if="loading" class="page py-16 text-center">
       <div class="relative">
-        <div class="animate-spin rounded-full h-16 w-16 border-4 border-primary-200 border-t-primary-600 mx-auto"></div>
+        <div class="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-primary-600 mx-auto"></div>
         <div class="absolute inset-0 rounded-full h-16 w-16 border-4 border-transparent border-t-primary-400 animate-pulse mx-auto"></div>
       </div>
-      <p class="text-primary-600 mt-6 text-lg font-medium">Loading article...</p>
+      <p class="text-primary-700 mt-6 text-lg font-medium">Loading article...</p>
     </div>
 
     <!-- Error State -->
-    <div v-else-if="!post" class="max-w-4xl mx-auto px-6 py-20 text-center">
-      <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-red-200 shadow-sm">
-        <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-          <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div v-else-if="!post" class="page py-16 text-center">
+      <div class="surface sm:p-12">
+        <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
           </svg>
         </div>
-        <h1 class="text-3xl font-bold text-gray-800 mb-4">Article Not Found</h1>
+        <h1 class="text-2xl font-semibold text-gray-900 mb-2 sm:text-3xl">Article Not Found</h1>
         <p class="text-gray-600 max-w-md mx-auto">
           The requested blog post could not be found. It may have been moved or deleted.
         </p>
@@ -53,53 +26,53 @@
     </div>
 
     <!-- Post Content -->
-    <main v-else class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div v-else class="page">
       <!-- Breadcrumb -->
       <Breadcrumb 
         v-if="post"
         :items="breadcrumbItems"
-        class="mb-6"
+        class="mb-4"
       />
       
       <article 
-        class="bg-white/70 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-primary-100"
+        class="sm:overflow-hidden sm:rounded-xl sm:border sm:border-gray-200 sm:bg-white"
         itemscope 
         itemtype="https://schema.org/BlogPosting"
       >
         <!-- Post Header -->
-        <div class="px-8 pt-8 pb-4 lg:px-12 lg:pt-12 lg:pb-6 border-b border-gray-200">
+        <div class="pb-4 sm:px-8 sm:pt-8 lg:px-10 lg:pt-10 border-b border-gray-200">
           <div class="mb-6">
-            <div class="flex items-center space-x-3 mb-6">
+            <div class="flex items-center space-x-3 mb-4">
               <p class="text-sm text-gray-600">
                 <time :datetime="post.frontmatter.date" itemprop="datePublished">
                   {{ formatDate(post.frontmatter.date) }}
                 </time>
               </p>
               <span class="text-gray-400">•</span>
-              <p class="text-sm text-primary-600 font-medium">{{ calculateReadTime(post.html) }} min read</p>
+              <p class="text-sm text-gray-600">{{ calculateReadTime(post.html) }} min read</p>
             </div>
             
             <h1 
-              class="text-3xl lg:text-5xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6 leading-tight"
+              class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4 leading-tight"
               itemprop="headline"
             >
               {{ post.frontmatter.title }}
             </h1>
             <p 
-              class="text-xl lg:text-2xl text-gray-700 mb-6 leading-relaxed"
+              class="text-lg sm:text-xl text-gray-600 mb-6 leading-relaxed"
               itemprop="description"
             >
               {{ post.frontmatter.excerpt }}
             </p>
             
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-wrap gap-2">
               <span 
                 v-for="tag in post.frontmatter.tags" 
                 :key="tag"
-                class="px-4 py-2 bg-primary-50 text-primary-600 text-sm font-medium rounded-full border border-primary-200"
+                class="chip"
                 itemprop="keywords"
               >
-                # {{ tag }}
+                #{{ tag }}
               </span>
             </div>
             
@@ -111,17 +84,17 @@
         </div>
 
         <!-- Post Content -->
-        <div class="px-8 pt-4 pb-8 lg:px-12 lg:pt-6 lg:pb-12">
+        <div class="pt-6 pb-8 sm:px-8 lg:px-10 lg:pb-10">
           <div 
             ref="contentRef"
-            class="prose prose-lg prose-primary max-w-none prose-headings:text-gray-800 prose-headings:mb-3 prose-p:text-gray-700 prose-p:leading-normal prose-p:mb-3 prose-a:text-primary-600 prose-strong:text-gray-800 prose-ul:my-3 prose-ol:my-3 prose-li:my-1 prose-code:text-primary-600 prose-code:bg-primary-50 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-white prose-pre:overflow-x-auto prose-pre:my-4"
+            class="prose sm:prose-lg prose-primary max-w-none prose-headings:text-gray-800 prose-headings:mb-3 prose-p:text-gray-700 prose-p:leading-normal prose-p:mb-3 prose-a:text-primary-700 prose-strong:text-gray-800 prose-ul:my-3 prose-ol:my-3 prose-li:my-1 prose-code:text-gray-800 prose-code:bg-gray-100 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-white prose-pre:overflow-x-auto prose-pre:my-4"
             v-html="post.html"
             itemprop="articleBody"
           ></div>
         </div>
 
         <!-- Social Media Sharing -->
-        <div class="px-8 lg:px-12 pb-8 pt-4 border-t border-gray-200">
+        <div class="py-6 sm:px-8 lg:px-10 border-t border-gray-200">
           <div class="flex items-center justify-between">
             <p class="text-sm text-gray-500">Share this article:</p>
             
@@ -131,8 +104,8 @@
                 :key="platform.name"
                 @click="sharePost(platform.key)"
                 :title="`Share on ${platform.name}`"
-                class="p-2 rounded-lg text-white transform transition-all duration-200"
-                :class="platform.bgColor"
+                class="p-2 rounded-lg border border-gray-300 text-gray-700 hover:border-gray-400 hover:text-gray-900 transition-colors"
+                :aria-label="`Share on ${platform.name}`"
               >
                 <div class="w-4 h-4 flex items-center justify-center">
                   <span v-html="platform.icon"></span>
@@ -143,24 +116,24 @@
         </div>
 
         <!-- Comments Section -->
-        <div class="px-8 lg:px-12 pb-8">
+        <div class="pb-8 sm:px-8 lg:px-10">
           <Comments theme="light" />
         </div>
       </article>
 
       <!-- Newsletter Signup -->
-      <div class="mt-12">
+      <div class="mt-10">
         <Newsletter 
           title="Enjoyed this article?"
           description="Subscribe to get notified when I publish new posts."
         />
       </div>
-    </main>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted, nextTick, computed } from 'vue'
+import { ref, watch, onMounted, nextTick, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getPostBySlug, generateShareUrl, type BlogPost } from '../utils/blog'
 import { useSeo } from '../composables/useSeo'
@@ -242,7 +215,6 @@ const route = useRoute()
 const post = ref<BlogPost | null>(null)
 const loading = ref(true)
 const contentRef = ref<HTMLElement | null>(null)
-const isScrolled = ref(false)
 
 // Computed current URL
 const currentUrl = computed(() => {
@@ -282,29 +254,20 @@ const breadcrumbItems = computed(() => {
   ]
 })
 
-// Scroll detection
-const handleScroll = () => {
-  // Show banner content when scrolled down more than 200px
-  isScrolled.value = window.scrollY > 200
-}
-
 const socialPlatforms = [
   {
     name: 'X',
     key: 'twitter',
-    bgColor: 'bg-black hover:bg-gray-800',
     icon: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
   },
   {
     name: 'Bluesky',
     key: 'bluesky',
-    bgColor: 'bg-blue-500 hover:bg-blue-600',
     icon: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>'
   },
   {
     name: 'LinkedIn',
     key: 'linkedin',
-    bgColor: 'bg-primary-700 hover:bg-primary-800',
     icon: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'
   }
 ]
@@ -422,11 +385,6 @@ const sharePost = (platform: string) => {
 
 onMounted(() => {
   loadPost()
-  window.addEventListener('scroll', handleScroll)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
 })
 watch(() => props.slug, loadPost)
 

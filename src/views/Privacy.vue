@@ -1,13 +1,13 @@
 <template>
-  <article class="max-w-4xl mx-auto px-4 py-12">
-    <div class="prose prose-lg max-w-none">
+  <article class="page">
+    <div class="prose sm:prose-lg max-w-none">
       <div class="mb-8 pb-6 border-b border-gray-200">
         <p class="text-sm text-gray-600 italic mb-4">
           Disclaimer: The opinions expressed herein are my own personal opinions and do not represent my employer's view in any way.
         </p>
       </div>
 
-      <h1 class="text-4xl font-bold text-gray-900 mb-4">Privacy Policy</h1>
+      <h1 class="page-title mb-4">Privacy Policy</h1>
       
       <p class="text-sm text-gray-500 mb-8">
         Last updated: November 9, 2025
@@ -22,15 +22,15 @@
         Throughout this document, "we," "us," and "our" refer to me, Joël Tankam, as the owner and operator of this personal blog.
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">What Data We Collect</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">What Data We Collect</h2>
 
-      <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Newsletter Subscriptions (Buttondown)</h3>
+      <h3 class="text-lg font-semibold text-gray-900 mt-6 mb-3">Newsletter Subscriptions (Buttondown)</h3>
       <p class="text-gray-700 leading-relaxed mb-4">
         When you subscribe to the newsletter:
       </p>
       <p class="text-gray-700 leading-relaxed mb-4">
-        We use <a href="https://buttondown.email" class="text-primary-600 hover:underline" target="_blank" rel="noopener noreferrer">Buttondown</a> to manage subscriptions. They are GDPR compliant and act as our data processor. 
-        See their <a href="https://buttondown.email/legal/privacy" class="text-primary-600 hover:underline" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+        We use <a href="https://buttondown.email" class="text-primary-700 hover:underline" target="_blank" rel="noopener noreferrer">Buttondown</a> to manage subscriptions. They are GDPR compliant and act as our data processor. 
+        See their <a href="https://buttondown.email/legal/privacy" class="text-primary-700 hover:underline" target="_blank" rel="noopener noreferrer">privacy policy</a>.
       </p>
       <p class="text-gray-700 leading-relaxed mb-4">
         <strong>Purpose:</strong> Send you blog updates when new posts are published. No tracking pixels. No marketing. No spam.
@@ -39,17 +39,17 @@
         <strong>Your rights:</strong> Unsubscribe anytime via the link in every email. Request data deletion by contacting us.
       </p>
 
-      <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Comments (GitHub Discussions via Giscus)</h3>
+      <h3 class="text-lg font-semibold text-gray-900 mt-6 mb-3">Comments (GitHub Discussions via Giscus)</h3>
       <p class="text-gray-700 leading-relaxed mb-4">
-        Comments use <a href="https://giscus.app" class="text-primary-600 hover:underline" target="_blank" rel="noopener noreferrer">Giscus</a>, 
+        Comments use <a href="https://giscus.app" class="text-primary-700 hover:underline" target="_blank" rel="noopener noreferrer">Giscus</a>, 
         powered by GitHub Discussions. When you comment, you use your GitHub account and agree to 
-        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" class="text-primary-600 hover:underline" target="_blank" rel="noopener noreferrer">GitHub's Privacy Policy</a>.
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" class="text-primary-700 hover:underline" target="_blank" rel="noopener noreferrer">GitHub's Privacy Policy</a>.
       </p>
       <p class="text-gray-700 leading-relaxed mb-4">
         We don't store or control comment data—GitHub does.
       </p>
 
-      <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Analytics (Potential Future Use)</h3>
+      <h3 class="text-lg font-semibold text-gray-900 mt-6 mb-3">Analytics (Potential Future Use)</h3>
       <p class="text-gray-700 leading-relaxed mb-4">
         We may use analytics services (like Google Analytics) to understand how visitors use this blog. If implemented, this would collect:
       </p>
@@ -60,10 +60,10 @@
         <li>General location (country/city level)</li>
       </ul>
       <p class="text-gray-700 leading-relaxed mb-4">
-        You can opt-out with browser extensions like <a href="https://tools.google.com/dlpage/gaoptout" class="text-primary-600 hover:underline" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out</a>.
+        You can opt-out with browser extensions like <a href="https://tools.google.com/dlpage/gaoptout" class="text-primary-700 hover:underline" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out</a>.
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">What We Don't Do</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">What We Don't Do</h2>
       
       <ul class="list-disc list-inside space-y-2 mb-6 text-gray-700">
         <li>Sell your data to anyone</li>
@@ -73,7 +73,7 @@
         <li>Collect data from children under 13</li>
       </ul>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">Your Rights (GDPR)</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">Your Rights (GDPR)</h2>
       
       <p class="text-gray-700 leading-relaxed mb-4">
         If you're in the EU/EEA, you have these rights:
@@ -89,7 +89,7 @@
         To exercise these rights, contact us via the information on the home page. We'll respond within one month.
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">Data Retention</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">Data Retention</h2>
       
       <ul class="list-disc list-inside space-y-2 mb-6 text-gray-700">
         <li><strong>Newsletter data:</strong> Stored by Buttondown until you unsubscribe, then permanently deleted</li>
@@ -97,42 +97,30 @@
         <li><strong>Analytics data:</strong> If implemented, retained according to the service provider's policy (typically 14-26 months)</li>
       </ul>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">Security</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">Security</h2>
       
       <p class="text-gray-700 leading-relaxed mb-4">
         We use HTTPS to encrypt data transmission. Our service providers (Buttondown, GitHub) use industry-standard security measures. 
         However, no internet transmission is 100% secure.
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">Third-Party Links</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">Third-Party Links</h2>
       
       <p class="text-gray-700 leading-relaxed mb-4">
         This blog may link to external websites. We're not responsible for their privacy practices. Read their privacy policies.
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">Changes to This Policy</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">Changes to This Policy</h2>
       
       <p class="text-gray-700 leading-relaxed mb-4">
         We may update this policy. Changes will be posted here with an updated date. Check back periodically.
       </p>
 
-      <h2 class="text-2xl font-semibold text-gray-900 mt-10 mb-4">Contact</h2>
+      <h2 class="text-xl font-semibold text-gray-900 mt-10 mb-4 sm:text-2xl">Contact</h2>
       
       <p class="text-gray-700 leading-relaxed mb-4">
         Questions? Reach out via the contact information on the home page or through social media.
       </p>
-
-      <div class="mt-12 pt-8 border-t border-gray-200">
-        <router-link 
-          to="/"
-          class="inline-flex items-center text-primary-600 hover:text-primary-700 hover:underline"
-        >
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-          </svg>
-          Back to Home
-        </router-link>
-      </div>
     </div>
   </article>
 </template>

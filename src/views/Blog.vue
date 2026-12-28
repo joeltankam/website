@@ -1,38 +1,18 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-100">
-    <!-- Navigation Header -->
-    <header class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-primary-100 sticky top-0 z-10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
-        <div class="flex items-center justify-between">
-          <router-link 
-            to="/" 
-            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-            <span>Home</span>
-          </router-link>
-          
-          <div class="text-right">
-            <h2 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">Blog</h2>
-            <p class="text-sm text-gray-500">{{ filteredPosts.length }} / {{ allPosts.length }} articles</p>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Blog Posts -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <!-- Breadcrumb -->
-      <Breadcrumb 
+  <div class="flex-1">
+    <div class="page-wide">
+      <Breadcrumb
         :items="breadcrumbItems"
-        class="mb-6"
+        class="mb-4"
       />
-      
+      <header class="mb-6 sm:mb-8">
+        <h1 class="page-title">Blog</h1>
+        <p class="mt-2 text-base text-gray-600 sm:text-lg">Notes on software engineering, technology, and all the good stuff.</p>
+      </header>
+
       <div v-if="!loading && allPosts.length > 0" class="flex gap-8">
         <!-- Sidebar Filters -->
-        <aside class="w-80 flex-shrink-0 space-y-6 hidden lg:block">
+        <aside class="w-64 flex-shrink-0 space-y-6 hidden lg:block">
           <!-- Search Bar -->
           <div>
             <div class="relative">
@@ -45,7 +25,7 @@
                 v-model="searchQuery"
                 type="text"
                 placeholder="Search articles..."
-                class="w-full pl-9 pr-8 py-2 text-sm bg-white/70 backdrop-blur-sm border border-primary-100 rounded-lg focus:ring-1 focus:ring-primary-500 focus:border-primary-400 outline-none transition-colors shadow-md"
+                class="w-full pl-9 pr-8 py-2.5 text-base sm:text-sm bg-white border border-gray-300 rounded-lg focus:ring-1 focus:ring-primary-500 focus:border-primary-400 outline-none transition-colors"
               />
               <button
                 v-if="searchQuery"
@@ -60,10 +40,10 @@
           </div>
 
           <!-- Tag Filters -->
-          <div class="bg-white/70 backdrop-blur-sm rounded-xl p-5 border border-primary-100 shadow-md">
+          <div class="bg-white rounded-xl p-4 border border-gray-200">
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center">
-                <svg class="w-4 h-4 text-primary-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-primary-700 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
                 </svg>
                 <h3 class="text-sm font-semibold text-gray-800">Filter by Tags</h3>
@@ -71,7 +51,7 @@
               <button
                 v-if="selectedTags.length > 0"
                 @click="selectedTags = []"
-                class="text-xs text-primary-600 hover:text-primary-700 font-medium cursor-pointer"
+                class="text-xs text-primary-700 hover:text-primary-800 font-medium cursor-pointer"
               >
                 Clear
               </button>
@@ -84,15 +64,15 @@
                 :class="[
                   'w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer',
                   selectedTags.includes(tag)
-                    ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-md'
-                    : 'bg-white/50 text-gray-700 hover:bg-white hover:shadow-sm'
+                    ? 'bg-primary-700 text-white'
+                    : 'text-gray-700 hover:bg-gray-100'
                 ]"
               >
                 <span class="flex items-center">
                   <span
                     :class="[
                       'w-2 h-2 rounded-full mr-2',
-                      selectedTags.includes(tag) ? 'bg-white' : 'bg-primary-400'
+                      selectedTags.includes(tag) ? 'bg-white' : 'bg-gray-400'
                     ]"
                   ></span>
                   {{ tag }}
@@ -105,18 +85,18 @@
           </div>
 
           <!-- Active Filters -->
-          <div v-if="searchQuery || selectedTags.length > 0" class="bg-primary-50/70 backdrop-blur-sm rounded-xl p-4 border border-primary-200">
+          <div v-if="searchQuery || selectedTags.length > 0" class="bg-gray-50 rounded-xl p-4 border border-gray-200">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-semibold text-primary-900">Active Filters</span>
               <button
                 @click="clearFilters"
-                class="text-xs text-primary-600 hover:text-primary-700 font-medium cursor-pointer"
+                class="text-xs text-primary-700 hover:text-primary-800 font-medium cursor-pointer"
               >
                 Clear All
               </button>
             </div>
             <div class="space-y-2">
-              <div v-if="searchQuery" class="flex items-center justify-between bg-white/70 rounded-lg px-3 py-2 text-xs">
+              <div v-if="searchQuery" class="flex items-center justify-between bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs">
                 <span class="text-gray-700 truncate flex-1">{{ searchQuery }}</span>
                 <button @click="searchQuery = ''" class="ml-2 text-gray-400 hover:text-gray-600 flex-shrink-0">
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -127,7 +107,7 @@
               <div
                 v-for="tag in selectedTags"
                 :key="tag"
-                class="flex items-center justify-between bg-white/70 rounded-lg px-3 py-2 text-xs"
+                class="flex items-center justify-between bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs"
               >
                 <span class="text-gray-700">{{ tag }}</span>
                 <button @click="toggleTag(tag)" class="ml-2 text-gray-400 hover:text-gray-600">
@@ -154,7 +134,7 @@
                 v-model="searchQuery"
                 type="text"
                 placeholder="Search articles..."
-                class="w-full pl-9 pr-8 py-2 text-sm bg-white/70 backdrop-blur-sm border border-primary-200 rounded-lg focus:ring-1 focus:ring-primary-500 focus:border-primary-400 outline-none transition-colors shadow-md"
+                class="w-full pl-9 pr-8 py-2.5 text-base sm:text-sm bg-white border border-gray-300 rounded-lg focus:ring-1 focus:ring-primary-500 focus:border-primary-400 outline-none transition-colors"
               />
               <button
                 v-if="searchQuery"
@@ -169,10 +149,10 @@
             
             <button
               @click="showMobileFilters = !showMobileFilters"
-              class="w-full flex items-center justify-between px-4 py-2 bg-white/70 backdrop-blur-sm border border-primary-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-white transition-all"
+              class="w-full flex items-center justify-between px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-white transition-all"
             >
               <span class="flex items-center">
-                <svg class="w-4 h-4 mr-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 mr-2 text-primary-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
                 </svg>
                 Filter by Tags
@@ -186,13 +166,13 @@
             </button>
 
             <!-- Mobile Filters Dropdown -->
-            <div v-if="showMobileFilters" class="bg-white/70 backdrop-blur-sm rounded-xl p-4 border border-primary-100 shadow-md space-y-2">
+            <div v-if="showMobileFilters" class="bg-white rounded-xl p-4 border border-gray-200 space-y-2">
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-semibold text-gray-800">Select Tags</span>
                 <button
                   v-if="selectedTags.length > 0"
                   @click="selectedTags = []"
-                  class="text-xs text-primary-600 hover:text-primary-700 font-medium cursor-pointer"
+                  class="text-xs text-primary-700 hover:text-primary-800 font-medium cursor-pointer"
                 >
                   Clear All
                 </button>
@@ -204,15 +184,15 @@
                 :class="[
                   'w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer',
                   selectedTags.includes(tag)
-                    ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-md'
-                    : 'bg-white/50 text-gray-700 hover:bg-white hover:shadow-sm'
+                    ? 'bg-primary-700 text-white'
+                    : 'text-gray-700 hover:bg-gray-100'
                 ]"
               >
                 <span class="flex items-center">
                   <span
                     :class="[
                       'w-2 h-2 rounded-full mr-2',
-                      selectedTags.includes(tag) ? 'bg-white' : 'bg-primary-400'
+                      selectedTags.includes(tag) ? 'bg-white' : 'bg-gray-400'
                     ]"
                   ></span>
                   {{ tag }}
@@ -224,86 +204,58 @@
             </div>
           </div>
 
-          <!-- Posts Grid -->
-          <div v-if="paginatedPosts.length > 0" class="grid grid-cols-1 gap-6">
-            <article 
-              v-for="(post, index) in paginatedPosts" 
-              :key="post.slug"
-              :class="[
-                'group bg-white/70 backdrop-blur-sm rounded-2xl overflow-hidden hover:shadow-md transition-all duration-200 border hover:-translate-y-0.5',
-                index === 0 && currentPage === 1 && !searchQuery && selectedTags.length === 0 && isPostRecent(post.frontmatter.date)
-                  ? 'border-primary-400 border-2 shadow-sm bg-gradient-to-br from-white/90 to-primary-50/70'
-                  : 'border-primary-100 hover:border-primary-300'
-              ]"
-            >
-              <div class="p-6">
-                <!-- Post Meta -->
-                <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
-                  <div class="text-xs text-primary-600">
-                    {{ formatDate(post.frontmatter.date) }}
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <button
-                      v-for="tag in post.frontmatter.tags" 
-                      :key="tag"
-                      @click="toggleTag(tag)"
-                      :class="[
-                        'px-2 py-1 text-xs font-medium rounded-full shadow-md hover:shadow-sm transition-all cursor-pointer',
-                        selectedTags.includes(tag)
-                          ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white'
-                          : 'bg-gradient-to-r from-primary-500 to-secondary-500 text-white hover:from-primary-600 hover:to-secondary-600'
-                      ]"
-                    >
-                      {{ tag }}
-                    </button>
-                  </div>
+          <!-- Posts -->
+          <ul v-if="paginatedPosts.length > 0" class="divide-y divide-gray-200 border-y border-gray-200 sm:rounded-xl sm:border sm:bg-white">
+            <li v-for="(post, index) in paginatedPosts" :key="post.slug">
+              <article class="group py-6 sm:px-6">
+                <div class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500">
+                  <time :datetime="post.frontmatter.date">{{ formatDate(post.frontmatter.date) }}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{{ calculateReadTime(post.html) }} min read</span>
+                  <span
+                    v-if="index === 0 && currentPage === 1 && isPostRecent(post.frontmatter.date)"
+                    class="chip bg-primary-50 text-primary-700"
+                  >New</span>
                 </div>
-
-                <!-- Post Content -->
-                <router-link :to="`/post/${post.slug}`" class="block group-hover:text-primary-600 transition-colors">
-                  <h2 class="text-2xl font-bold mb-3 group-hover:text-primary-600 transition-colors">
+                <router-link :to="`/post/${post.slug}`" class="block">
+                  <h2 class="text-xl font-semibold text-gray-900 group-hover:text-primary-700 sm:text-2xl">
                     {{ post.frontmatter.title }}
                   </h2>
-                  <p class="text-gray-600 mb-4 leading-relaxed text-sm">
+                  <p class="mt-2 text-base leading-relaxed text-gray-600">
                     {{ post.frontmatter.excerpt }}
                   </p>
                 </router-link>
-
-                <!-- Read More Button -->
-                <div class="flex justify-between items-center">
-                  <router-link 
-                    v-if="index === 0 && !searchQuery && selectedTags.length === 0"
-                    :to="`/post/${post.slug}`"
-                    class="inline-flex items-center space-x-2 px-5 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white text-sm font-medium rounded-lg hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-md hover:shadow-sm"
+                <div v-if="post.frontmatter.tags.length" class="mt-3 flex flex-wrap gap-2">
+                  <button
+                    v-for="tag in post.frontmatter.tags"
+                    :key="tag"
+                    type="button"
+                    @click="toggleTag(tag)"
+                    :aria-pressed="selectedTags.includes(tag)"
+                    :class="['chip cursor-pointer', selectedTags.includes(tag) ? 'bg-primary-700 text-white' : 'hover:bg-gray-200']"
                   >
-                    <span>Read Article</span>
-                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
-                  </router-link>
-                  <div :class="index === 0 && !searchQuery && selectedTags.length === 0 ? 'text-xs text-gray-500' : 'text-xs text-gray-500 ml-auto'">
-                    {{ calculateReadTime(post.html) }} min read
-                  </div>
+                    #{{ tag }}
+                  </button>
                 </div>
-              </div>
-            </article>
-          </div>
+              </article>
+            </li>
+          </ul>
 
           <!-- No Filtered Results State -->
-          <div v-else-if="!loading && filteredPosts.length === 0 && allPosts.length > 0" class="text-center py-20">
-            <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-primary-200 shadow-sm">
-              <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div v-else-if="!loading && filteredPosts.length === 0 && allPosts.length > 0" class="text-center py-10 sm:py-16">
+            <div class="surface sm:p-12">
+              <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
               </div>
-              <h3 class="text-2xl font-bold text-gray-800 mb-4">No matching articles</h3>
+              <h2 class="text-xl font-semibold text-gray-900 mb-2 sm:text-2xl">No matching articles</h2>
               <p class="text-gray-600 max-w-md mx-auto mb-6">
                 No articles match your current search criteria. Try adjusting your filters or search terms.
               </p>
               <button
                 @click="clearFilters"
-                class="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
+                class="inline-flex items-center space-x-2 px-5 py-2.5 bg-primary-700 text-white font-medium rounded-lg hover:bg-primary-800 transition-colors cursor-pointer"
               >
                 <span>Clear All Filters</span>
               </button>
@@ -346,29 +298,29 @@
       </div>
 
       <!-- Loading State -->
-      <div v-if="loading" class="text-center py-20">
+      <div v-if="loading" class="text-center py-10 sm:py-16">
         <div class="relative">
-          <div class="animate-spin rounded-full h-16 w-16 border-4 border-primary-200 border-t-blue-600 mx-auto"></div>
-          <div class="absolute inset-0 rounded-full h-16 w-16 border-4 border-transparent border-t-blue-400 animate-pulse mx-auto"></div>
+          <div class="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-primary-700 mx-auto"></div>
+          <div class="absolute inset-0 rounded-full h-16 w-16 border-4 border-transparent border-t-primary-400 animate-pulse mx-auto"></div>
         </div>
-        <p class="text-primary-600 mt-6 text-lg font-medium">Loading amazing content...</p>
+        <p class="text-primary-700 mt-6 text-lg font-medium">Loading articles…</p>
       </div>
 
       <!-- No Posts State -->
-      <div v-else-if="!loading && allPosts.length === 0" class="text-center py-20">
-        <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-primary-200 shadow-sm">
-          <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div v-else-if="!loading && allPosts.length === 0" class="text-center py-10 sm:py-16">
+        <div class="surface sm:p-12">
+          <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
             </svg>
           </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-4">No posts found</h3>
+          <h2 class="text-xl font-semibold text-gray-900 mb-2 sm:text-2xl">No posts found</h2>
           <p class="text-gray-600 max-w-md mx-auto">
             We're working on some amazing content. Check back soon for interesting articles and insights!
           </p>
         </div>
       </div>
-    </main>
+    </div>
   </div>
 </template>
 

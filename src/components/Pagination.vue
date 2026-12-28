@@ -8,7 +8,7 @@
         'px-4 py-2 rounded-lg font-medium transition-all',
         currentPage === 1
           ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-          : 'bg-white text-primary-600 hover:bg-primary-50 border border-primary-200 shadow-sm'
+          : 'bg-white text-primary-700 hover:bg-primary-50 border border-gray-200'
       ]"
     >
       ← Previous
@@ -23,7 +23,7 @@
         :class="[
           'w-10 h-10 rounded-lg font-medium transition-all',
           page === currentPage
-            ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-sm'
+            ? 'bg-primary-700 text-white'
             : 'bg-white text-gray-700 hover:bg-primary-50 border border-gray-200'
         ]"
       >
@@ -39,7 +39,7 @@
         'px-4 py-2 rounded-lg font-medium transition-all',
         currentPage === totalPages
           ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-          : 'bg-white text-primary-600 hover:bg-primary-50 border border-primary-200 shadow-sm'
+          : 'bg-white text-primary-700 hover:bg-primary-50 border border-gray-200'
       ]"
     >
       Next →

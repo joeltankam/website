@@ -1,7 +1,7 @@
 <template>
-  <nav aria-label="Breadcrumb" class="mb-6">
+  <nav aria-label="Breadcrumb">
     <ol 
-      class="flex items-center space-x-2 text-sm"
+      class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
       itemscope 
       itemtype="https://schema.org/BreadcrumbList"
     >
@@ -16,14 +16,14 @@
         <router-link 
           v-if="!item.active"
           :to="item.to"
-          class="text-primary-600 hover:text-primary-800 hover:underline transition-colors"
+          class="text-gray-500 hover:text-gray-900 hover:underline transition-colors"
           itemprop="item"
         >
           <span itemprop="name">{{ item.label }}</span>
         </router-link>
         <span 
           v-else
-          class="text-gray-600 font-medium"
+          class="text-gray-700 font-medium line-clamp-1"
           itemprop="name"
         >
           {{ item.label }}

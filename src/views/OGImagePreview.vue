@@ -1,19 +1,8 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-100 py-12 px-6">
+  <div class="page-wide">
     <div class="max-w-6xl mx-auto">
-      <div class="mb-8">
-        <router-link 
-          to="/blog" 
-          class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          <span>Back to Blog</span>
-        </router-link>
-      </div>
 
-      <h1 class="text-4xl font-bold text-gray-800 mb-2">OG Image Preview</h1>
+      <h1 class="page-title mb-2">OG Image Preview</h1>
       <p class="text-gray-600 mb-8">
         Preview of dynamically generated Open Graph images for blog posts (1200x630px)
       </p>
@@ -22,9 +11,9 @@
         <div 
           v-for="(post, index) in posts" 
           :key="index"
-          class="bg-white rounded-xl shadow-sm p-6"
+          class="surface"
         >
-          <h2 class="text-2xl font-bold text-gray-800 mb-4">{{ post.frontmatter.title }}</h2>
+          <h2 class="section-title mb-4">{{ post.frontmatter.title }}</h2>
           
           <div class="border-2 border-gray-200 rounded-lg overflow-hidden">
             <img 
@@ -52,8 +41,8 @@
       </div>
 
       <!-- Custom Example -->
-      <div class="mt-12 bg-white rounded-xl shadow-sm p-6">
-        <h2 class="text-2xl font-bold text-gray-800 mb-4">Custom OG Image Generator</h2>
+      <div class="mt-12 bg-white rounded-xl p-6">
+        <h2 class="section-title mb-4">Custom OG Image Generator</h2>
         
         <div class="space-y-4 mb-6">
           <div>
@@ -88,7 +77,7 @@
           
           <button 
             @click="generateCustomImage"
-            class="px-6 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-lg hover:from-primary-700 hover:to-secondary-700 transition-all"
+            class="px-6 py-2 bg-primary-700 text-white font-medium rounded-lg hover:bg-primary-800 transition-all"
           >
             Generate OG Image
           </button>
