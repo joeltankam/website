@@ -2,7 +2,7 @@
 
 Every push to `master` runs the content checks and builds the site. After a successful build, GitHub Actions deploys automatically only if the push touched site source, public assets, build plugins, build or dependency configuration, or the deployment workflow itself. Documentation, agent guidance, and standalone lint configuration do not trigger deployment on their own.
 
-To deploy manually, open **Actions → Deploy to Cloudflare Pages → Run workflow** and select `master`.
+To deploy manually, open **Actions → Deploy to Cloudflare Pages → Run workflow** and select `master`. A manual run builds and deploys even if no deployment inputs changed.
 
 ## Configuration
 
@@ -31,7 +31,8 @@ Repository secrets required:
 
 See [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
-Process: check out the repository, set up Node, run `npm ci` and `npm run build`, then deploy `dist` with Wrangler.
+- **Verify and build** installs dependencies and runs `npm run build`, which type-checks the site before building it. When a deployment is due, it uploads `dist` as a workflow artifact.
+- **Deploy to Cloudflare Pages** runs only after verification succeeds and a deployment is due. It downloads the same `dist` artifact and deploys it with Wrangler without rebuilding.
 
 Update the workflow's deployment change check when adding or moving a production build input. Changes to `package.json` or `package-lock.json` trigger deployment because build dependencies are installed from them.
 
