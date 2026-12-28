@@ -1,19 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">About Joël Tankam</title>
+  <desc id="description">About Joël Tankam, software engineer.</desc>
   <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#1d4ed8;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#4338ca;stop-opacity:1" />
-    </linearGradient>
+    <clipPath id="frame">
+      <rect x="32" y="32" width="1136" height="566" rx="22"/>
+    </clipPath>
   </defs>
-  <rect width="1200" height="630" fill="#ffffff"/>
-  <rect width="1200" height="12" fill="url(#grad)"/>
-  <text x="600" y="250" font-family="Arial, sans-serif" font-size="64" font-weight="bold" fill="#1e3a8a" text-anchor="middle">
-    About Me
-  </text>
-  <text x="600" y="330" font-family="Arial, sans-serif" font-size="32" fill="#4b5563" text-anchor="middle">
-    Software Engineer
-  </text>
-  <text x="600" y="400" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#4b5563" text-anchor="middle">
-    Joël Tankam
-  </text>
+  <rect width="1200" height="630" fill="#f3f5fa"/>
+  <rect x="32" y="32" width="1136" height="566" rx="22" fill="#fff" stroke="#dce2ef"/>
+  <g clip-path="url(#frame)" fill="none" stroke="#e9edf8" stroke-width="2">
+    <circle cx="1195" cy="315" r="160"/>
+    <circle cx="1195" cy="315" r="225"/>
+    <circle cx="1195" cy="315" r="290"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <rect x="80" y="76" width="52" height="52" rx="12" fill="#3348a3"/>
+    <text x="106" y="110" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">JT</text>
+    <text x="151" y="110" font-size="24" font-weight="600" fill="#475569">joeltankam.com</text>
+    <text x="1120" y="110" text-anchor="end" font-size="20" font-weight="700" fill="#3348a3">PROFILE</text>
+    <path d="M80 239h56" stroke="#3348a3" stroke-width="5" stroke-linecap="round"/>
+    <text x="80" y="330" font-size="84" font-weight="700" fill="#17233b">About Joël Tankam</text>
+    <text x="80" y="393" font-size="38" fill="#475569">Software Engineer</text>
+    <path d="M80 501h1040" stroke="#dce2ef"/>
+    <text x="80" y="556" font-size="25" fill="#475569">Paris, France</text>
+  </g>
 </svg>
