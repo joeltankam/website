@@ -2,148 +2,45 @@
   <div class="flex-1">
 
     <!-- Main Content -->
-    <div class="page">
+    <div class="page-wide">
       <!-- Hero Section -->
       <div class="surface mb-10 sm:mb-8">
         <h1 class="page-title mb-6">
           About Me
         </h1>
         
-        <div class="space-y-4 text-base sm:text-lg text-gray-700 leading-relaxed">
+        <div class="flow-root space-y-4 text-base sm:text-lg text-gray-700 leading-relaxed">
           <!-- Profile Picture - floated left -->
           <img 
             src="/assets/images/me.jpg" 
             :alt="`${siteConfig.author} - Software Engineer based in Paris, France`"
             loading="lazy"
             @click="showZoomedImage = true"
-            class="mx-auto mb-6 w-56 h-56 sm:float-left sm:mx-0 sm:mr-6 sm:mb-4 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-xl object-cover border border-gray-200 cursor-pointer transition-transform duration-200"
+            class="mx-auto mb-6 block w-56 h-56 sm:float-left sm:mx-0 sm:mr-6 sm:mb-4 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-xl object-cover border border-gray-200 cursor-pointer transition-transform duration-200"
           />
           
           <p>
-            Hi, I'm <span class="font-semibold text-gray-900">{{ siteConfig.author }}</span> — a random dude who's been quite passionate about technology since a young age.
-            Born in <span class="font-bold">Cameroon</span>, I left at 14 after graduating high school to study in <span class="font-bold">Morocco</span>, where I spent several years discovering the culture, and the years after that regretting never learning Arabic properly (actually, <a href="https://en.wikipedia.org/wiki/Moroccan_Arabic" target="_blank" rel="noopener noreferrer" class="text-gray-800 italic underline hover:text-primary-800">Darija</a>).
+            Hi, I'm <span class="font-semibold text-gray-900">{{ siteConfig.author }}</span>, a software engineer who has been passionate about technology since a young age.
+            Born in Cameroon, I left at 14 to study in Morocco, where I spent several years discovering the culture, and the years after that regretting never learning Arabic properly (actually, <a href="https://en.wikipedia.org/wiki/Moroccan_Arabic" target="_blank" rel="noopener noreferrer" class="italic text-primary-700 underline hover:text-primary-800">Darija</a>).
           </p>
           <p>
-            Currently, I call <span class="font-semibold text-gray-900">Paris, France</span> home, and I quite love the city.
-            Like 100% of "Parisians", according to my own data sources, I actually live in the suburbs of Paris, but I'm constantly amazed by the architecture and cultural richness of the inner city.
-            As a modern and respectable member of the human species, I spend a shameful amount of time doomscrolling, but from time to time you might find me <span class="font-semibold text-gray-800">reading books</span>, watching <span class="font-semibold text-gray-800">cycling races</span> (mainly nowadays, though I've been a longtime fan of <span class="font-semibold">football and basketball</span>), pretending I'll remember anything from the <span class="font-semibold text-gray-800">scientific documentaries</span> I'm watching, or trying to be less terrible at <span class="font-semibold text-gray-800">chess</span>.
+            These days I live around Paris, and I'm still amazed by the architecture and cultural richness of the city.
+            I spend a shameful amount of time doomscrolling, but from time to time you might find me reading, following whichever sport has my attention at the moment, pretending I'll remember the documentaries I watch, or trying to be less terrible at chess.
           </p>
           <p>
-            I'm a big-time <span class="font-semibold text-gray-800">solo traveler</span>, finding it to be one of the most enriching experiences.
-            Over the years, I've wandered across Europe and the USA, often planning my trips around <span class="font-semibold">museums and art galleries</span>, <span class="font-semibold">sightseeing</span> of all sorts, <span class="font-semibold">meeting strangers</span>, and trying local stuff.
-            I'm not exactly the guy who could tell you precisely which artist painted what, but there's something nice about standing in front of a beautiful artwork or wandering through historical exhibitions.
+            I'm a big fan of solo traveling, often planning trips around museums, galleries, and wandering around new places.
+            I couldn't tell you which artist painted what, but there's something nice about standing in front of a beautiful artwork.
+            I also took theater classes for a while; it was supposed to teach me about communication and presence. The result? Not sure, but it was fun.
           </p>
           <p>
-            I also spent a some years taking <span class="font-semibold text-gray-800">theater classes</span> and even performed in front of live audiences — an experience that was supposed to teach me a lot about communication, presence, and stepping outside my comfort zone.
-            The result? I'm not sure, but it was fun!
+            Professionally, I mostly build scalable systems and developer tools.
+            I've written code in quite a few languages over the years, from Pascal (good old days) to JavaScript, PHP, Python, and Java, and these days I spend most of my time in the .NET ecosystem.
           </p>
-          <p>
-            On the professional side, I work as a <span class="font-semibold text-gray-900">software engineer and technical lead</span> with something like <span class="font-semibold text-gray-800">{{ yearsOfExperience }}+ years of experience</span>.
-            I started my career in <span class="font-semibold">Morocco</span>, where I worked for two years before being relocated to <span class="font-semibold">Paris</span>.
-            I've worked with various programming languages, starting with <span class="font-semibold">Pascal</span> (good old days) and continuing with <span class="font-semibold">JavaScript</span> (jQuery remains the pinnacle of web development), <span class="font-semibold">PHP</span> (not much better duos than MySQL and phpMyAdmin), <span class="font-semibold">Python</span> (no comment), <span class="font-semibold">Java</span> (the inferior C#), and now mostly the <span class="font-semibold">.NET ecosystem</span>.
-            I mostly work on building scalable systems and developer tools.
-          </p>
-        </div>
-      </div>
-
-      <!-- Skills & Technologies -->
-      <div class="surface mb-10 sm:mb-8">
-        <h2 class="section-title mb-5">Skills & Technologies</h2>
-        
-        <div class="space-y-4">
-          <div>
-            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Proficient With</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">.NET Ecosystem</span>
-              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">Software Architecture</span>
-              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">DevOps</span>
-              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">Distributed Systems</span>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Familiar With</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Cloud Platforms</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Monitoring and Observability</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Infrastructure as Code</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">QA & Release Management</span>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Experience With</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Database Management</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">JavaScript/TypeScript Ecosystem</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">HTML5/CSS3</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">UI/UX</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Java</span>
-              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Python</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Experience -->
-      <div class="surface mb-10 sm:mb-8">
-        <h2 class="section-title mb-5">Professional Experience</h2>
-        
-        <div class="space-y-6">
-          <!-- Current Role -->
-          <div class="border-l-2 border-primary-700 pl-4 sm:pl-6">
-            <h3 class="text-lg font-semibold text-gray-900">R&D Software Engineer</h3>
-            <p class="text-gray-600 text-sm sm:text-base font-medium mb-3">Société Générale CIB • Jan 2024 - Present • Paris, France</p>
-            <p class="text-gray-700 leading-relaxed mb-4">
-              Building a multi-cloud system to provide real-time market data. Maintaining and improving microservices, designing and implementing new architecture, managing CI/CD pipelines, stakeholder management, and providing technical and functional support for clients.
-            </p>
-            <div class="grid md:grid-cols-2 gap-3 text-sm text-gray-600">
-              <div class="flex items-start">
-                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Maintaining and improving microservices</span>
-              </div>
-              <div class="flex items-start">
-                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Designing and implementing new architecture</span>
-              </div>
-              <div class="flex items-start">
-                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Responsible for CI/CD pipelines</span>
-              </div>
-              <div class="flex items-start">
-                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Stakeholder management</span>
-              </div>
-              <div class="flex items-start">
-                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Technical & functional support for clients</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2018-2023 Role -->
-          <div class="border-l-2 border-gray-300 pl-4 sm:pl-6">
-            <h3 class="text-lg font-semibold text-gray-900">R&D Software Engineer</h3>
-            <p class="text-gray-600 text-sm sm:text-base font-medium mb-2">Société Générale CIB • Aug 2018 - Dec 2023 • Casablanca, Morocco - Paris, France</p>
-            <p class="text-gray-700 text-sm">
-              Led .NET Core migration in a vast ecosystem. Project manager and technical lead, developed CI/CD and efficiency tools, speaker on various .NET in-depth topics, mentorship and new technology monitoring.
-            </p>
-          </div>
         </div>
       </div>
 
       <!-- Contact -->
-      <div class="surface">
+      <div class="surface mb-10 sm:mb-8">
         <h2 class="section-title mb-5">Let's Connect</h2>
         
         <p class="text-gray-600 mb-6">
@@ -196,6 +93,117 @@
           </div>
         </div>
       </div>
+
+      <!-- Skills & Technologies -->
+      <details class="collapsible surface mb-6 border-t border-gray-200 pt-6 sm:pt-8">
+        <summary class="flex cursor-pointer items-center justify-between gap-4">
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+          <svg class="chevron h-5 w-5 flex-shrink-0 text-primary-700 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <div class="mt-5">
+        
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Proficient With</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">.NET Ecosystem</span>
+              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">Software Architecture</span>
+              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">DevOps</span>
+              <span class="px-3 py-1 bg-white text-gray-800 rounded-md text-sm font-medium border border-gray-300">Distributed Systems</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Familiar With</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Cloud Platforms</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Monitoring and Observability</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Infrastructure as Code</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">QA & Release Management</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Experience With</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Database Management</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">JavaScript/TypeScript Ecosystem</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">HTML5/CSS3</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">UI/UX</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Java</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-md text-sm">Python</span>
+            </div>
+          </div>
+        </div>
+        </div>
+      </details>
+
+      <!-- Experience -->
+      <details class="collapsible surface mb-6 border-t border-gray-200 pt-6 sm:pt-8">
+        <summary class="flex cursor-pointer items-center justify-between gap-4">
+          <h2 class="section-title">Professional Experience</h2>
+          <svg class="chevron h-5 w-5 flex-shrink-0 text-primary-700 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <div class="mt-5">
+        
+        <div class="space-y-6">
+          <!-- Current Role -->
+          <div class="border-l-2 border-primary-700 pl-4 sm:pl-6">
+            <h3 class="text-lg font-semibold text-gray-900">R&D Software Engineer</h3>
+            <p class="text-gray-600 text-sm sm:text-base font-medium mb-3">Société Générale CIB • Jan 2024 - Present • Paris, France</p>
+            <p class="text-gray-700 leading-relaxed mb-4">
+              Building a multi-cloud system to provide real-time market data. Maintaining and improving microservices, designing and implementing new architecture, managing CI/CD pipelines, stakeholder management, and providing technical and functional support for clients.
+            </p>
+            <div class="grid md:grid-cols-2 gap-3 text-sm text-gray-600">
+              <div class="flex items-start">
+                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Maintaining and improving microservices</span>
+              </div>
+              <div class="flex items-start">
+                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Designing and implementing new architecture</span>
+              </div>
+              <div class="flex items-start">
+                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Responsible for CI/CD pipelines</span>
+              </div>
+              <div class="flex items-start">
+                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Stakeholder management</span>
+              </div>
+              <div class="flex items-start">
+                <svg class="w-5 h-5 text-gray-400 mr-2 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Technical & functional support for clients</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2018-2023 Role -->
+          <div class="border-l-2 border-gray-300 pl-4 sm:pl-6">
+            <h3 class="text-lg font-semibold text-gray-900">R&D Software Engineer</h3>
+            <p class="text-gray-600 text-sm sm:text-base font-medium mb-2">Société Générale CIB • Aug 2018 - Dec 2023 • Casablanca, Morocco - Paris, France</p>
+            <p class="text-gray-700 text-sm">
+              Led .NET Core migration in a vast ecosystem. Project manager and technical lead, developed CI/CD and efficiency tools, speaker on various .NET in-depth topics, mentorship and new technology monitoring.
+            </p>
+          </div>
+        </div>
+        </div>
+      </details>
+
     </div>
     
     <!-- Zoom Modal -->
@@ -254,4 +262,16 @@ const seoMeta = computed(() => {
 useSeo(seoMeta)
 </script>
 
+<style scoped>
+.collapsible summary {
+  list-style: none;
+}
 
+.collapsible summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible[open] .chevron {
+  transform: rotate(180deg);
+}
+</style>

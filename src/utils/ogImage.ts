@@ -28,21 +28,12 @@ export function generateOGImage(options: OGImageOptions): string {
   canvas.width = width
   canvas.height = height
   
-  // Gradient background (primary to secondary)
+  // Gradient background matching the site's name and primary buttons
   const gradient = ctx.createLinearGradient(0, 0, width, height)
-  gradient.addColorStop(0, '#3b82f6') // primary-600
-  gradient.addColorStop(1, '#6366f1') // secondary-600
+  gradient.addColorStop(0, '#1d4ed8') // primary-700
+  gradient.addColorStop(1, '#4338ca') // secondary-700
   ctx.fillStyle = gradient
   ctx.fillRect(0, 0, width, height)
-  
-  // Add noise/texture overlay
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.03)'
-  for (let i = 0; i < 1000; i++) {
-    const x = Math.random() * width
-    const y = Math.random() * height
-    const size = Math.random() * 2
-    ctx.fillRect(x, y, size, size)
-  }
   
   // Content area with padding
   const padding = 80

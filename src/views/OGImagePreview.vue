@@ -1,97 +1,70 @@
 <template>
   <div class="page-wide">
-    <div class="max-w-6xl mx-auto">
-
-      <h1 class="page-title mb-2">OG Image Preview</h1>
-      <p class="text-gray-600 mb-8">
-        Preview of dynamically generated Open Graph images for blog posts (1200x630px)
+    <header class="mb-8">
+      <span class="chip mb-3">Development only</span>
+      <h1 class="page-title">OG Image Preview</h1>
+      <p class="mt-2 text-base text-gray-600 sm:text-lg">
+        Open Graph images shown when pages are shared (1200 × 630 px).
       </p>
+    </header>
 
-      <div class="space-y-8">
-        <div 
-          v-for="(post, index) in posts" 
-          :key="index"
-          class="surface"
-        >
-          <h2 class="section-title mb-4">{{ post.frontmatter.title }}</h2>
-          
-          <div class="border-2 border-gray-200 rounded-lg overflow-hidden">
-            <img 
-              :src="getPostOGImage(post)" 
-              :alt="`OG Image for ${post.frontmatter.title}`"
-              class="w-full"
-            />
-          </div>
-          
-          <div class="mt-4 grid grid-cols-2 gap-4 text-sm text-gray-600">
-            <div>
-              <strong>Author:</strong> {{ siteConfig.author }}
-            </div>
-            <div>
-              <strong>Date:</strong> {{ post.frontmatter.date }}
-            </div>
-            <div class="col-span-2">
-              <strong>Excerpt:</strong> {{ post.frontmatter.excerpt }}
-            </div>
-            <div class="col-span-2">
-              <strong>Tags:</strong> {{ post.frontmatter.tags.join(', ') }}
-            </div>
-          </div>
-        </div>
+    <!-- Static page images -->
+    <section class="surface mb-10 sm:mb-8">
+      <h2 class="section-title mb-5">Page images</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <figure v-for="image in staticImages" :key="image.src">
+          <img :src="image.src" :alt="`OG image for ${image.label}`" class="w-full rounded-lg border border-primary-100" />
+          <figcaption class="mt-2 text-sm text-gray-600">
+            {{ image.label }} · <code class="text-xs text-gray-500">{{ image.src }}</code>
+          </figcaption>
+        </figure>
       </div>
+    </section>
 
-      <!-- Custom Example -->
-      <div class="mt-12 bg-white rounded-xl p-6">
-        <h2 class="section-title mb-4">Custom OG Image Generator</h2>
-        
-        <div class="space-y-4 mb-6">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
-            <input 
-              v-model="customTitle" 
-              type="text"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="Enter a title..."
-            />
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-            <textarea 
-              v-model="customDescription" 
-              rows="3"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="Enter a description..."
-            ></textarea>
-          </div>
-          
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Tags (comma-separated)</label>
-            <input 
-              v-model="customTags" 
-              type="text"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              placeholder="vue, typescript, tutorial"
-            />
-          </div>
-          
-          <button 
-            @click="generateCustomImage"
-            class="px-6 py-2 bg-primary-700 text-white font-medium rounded-lg hover:bg-primary-800 transition-all"
-          >
-            Generate OG Image
-          </button>
-        </div>
-        
-        <div v-if="customImageUrl" class="border-2 border-gray-200 rounded-lg overflow-hidden">
-          <img 
-            :src="customImageUrl" 
-            alt="Custom OG Image"
-            class="w-full"
+    <!-- Generated post images -->
+    <section class="surface mb-10 sm:mb-8">
+      <h2 class="section-title mb-5">Latest posts</h2>
+      <p v-if="posts.length === 0" class="text-gray-600">No posts yet. Post images are generated from each article's frontmatter.</p>
+      <div v-else class="space-y-8">
+        <article v-for="post in posts" :key="post.slug">
+          <img
+            :src="getPostOGImage(post)"
+            :alt="`OG image for ${post.frontmatter.title}`"
+            class="w-full rounded-lg border border-primary-100"
           />
-        </div>
+          <h3 class="mt-3 font-semibold text-gray-900">{{ post.frontmatter.title }}</h3>
+          <p class="mt-1 text-sm text-gray-600">{{ post.frontmatter.date }} · {{ post.frontmatter.tags.join(', ') }}</p>
+        </article>
       </div>
-    </div>
+    </section>
+
+    <!-- Custom generator -->
+    <section class="surface">
+      <h2 class="section-title mb-5">Custom image</h2>
+      <div class="grid gap-8 lg:grid-cols-2">
+        <form class="space-y-4" @submit.prevent="generateCustomImage">
+          <div>
+            <label for="og-title" class="mb-1.5 block text-sm font-medium text-gray-700">Title</label>
+            <input id="og-title" v-model="customTitle" type="text" class="og-field" placeholder="Enter a title…" />
+          </div>
+          <div>
+            <label for="og-description" class="mb-1.5 block text-sm font-medium text-gray-700">Description</label>
+            <textarea id="og-description" v-model="customDescription" rows="3" class="og-field" placeholder="Enter a description…"></textarea>
+          </div>
+          <div>
+            <label for="og-tags" class="mb-1.5 block text-sm font-medium text-gray-700">Tags (comma-separated)</label>
+            <input id="og-tags" v-model="customTags" type="text" class="og-field" placeholder="vue, typescript, tutorial" />
+          </div>
+          <button type="submit" class="btn-primary">Generate image</button>
+        </form>
+        <img
+          v-if="customImageUrl"
+          :src="customImageUrl"
+          alt="Custom OG image preview"
+          class="w-full self-start rounded-lg border border-primary-100"
+        />
+      </div>
+    </section>
   </div>
 </template>
 
@@ -106,6 +79,12 @@ const customTitle = ref('Build a Modern Web App with Vue.js and TypeScript')
 const customDescription = ref('Learn how to create a scalable, type-safe web application using Vue.js 3, TypeScript, and modern development practices.')
 const customTags = ref('vue, typescript, web-development')
 const customImageUrl = ref('')
+
+const staticImages = [
+  { label: 'Home', src: '/og-default.svg' },
+  { label: 'Blog', src: '/og-blog.svg' },
+  { label: 'About', src: '/og-about.svg' }
+]
 
 onMounted(async () => {
   // Get first 3 posts for preview
@@ -132,3 +111,11 @@ function generateCustomImage() {
   })
 }
 </script>
+
+<style scoped>
+@reference "../style.css";
+
+.og-field {
+  @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base outline-none transition-colors focus:border-primary-400 focus:ring-1 focus:ring-primary-500 sm:text-sm;
+}
+</style>

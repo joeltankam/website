@@ -78,6 +78,31 @@
 
         <!-- Post Content -->
         <div class="pt-6 pb-8 sm:px-8 lg:px-10 lg:pb-10">
+          <!-- Table of contents: collapsed on phones, expanded from lg -->
+          <details
+            v-if="toc.length > 1"
+            ref="tocRef"
+            class="toc mb-8 rounded-lg border border-primary-100 bg-primary-50/50"
+          >
+            <summary class="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-primary-900">
+              On this page
+              <svg class="toc-chevron h-4 w-4 text-primary-700 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </summary>
+            <nav aria-label="Table of contents" class="border-t border-primary-100 px-4 py-3">
+              <ol class="space-y-1.5 text-sm">
+                <li v-for="item in toc" :key="item.id" :class="item.level === 3 ? 'pl-4' : ''">
+                  <a
+                    :href="`#${item.id}`"
+                    class="text-gray-700 hover:text-primary-700 hover:underline"
+                    @click.prevent="scrollToHeading(item.id)"
+                  >{{ item.text }}</a>
+                </li>
+              </ol>
+            </nav>
+          </details>
+
           <div 
             ref="contentRef"
             class="prose sm:prose-lg prose-primary max-w-none prose-headings:text-gray-800 prose-headings:mb-3 prose-p:text-gray-700 prose-p:leading-normal prose-p:mb-3 prose-a:text-primary-700 prose-strong:text-gray-800 prose-ul:my-3 prose-ol:my-3 prose-li:my-1 prose-code:text-gray-800 prose-code:bg-gray-100 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-pre:bg-gray-900 prose-pre:text-white prose-pre:overflow-x-auto prose-pre:my-4"
@@ -207,6 +232,15 @@ const route = useRoute()
 const post = ref<BlogPost | null>(null)
 const loading = ref(true)
 const contentRef = ref<HTMLElement | null>(null)
+const tocRef = ref<HTMLDetailsElement | null>(null)
+
+interface TocItem {
+  id: string
+  text: string
+  level: number
+}
+
+const toc = ref<TocItem[]>([])
 
 // Computed current URL
 const currentUrl = computed(() => {
@@ -343,6 +377,27 @@ const renderMermaidDiagrams = async () => {
   }
 }
 
+const slugify = (text: string) =>
+  text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section'
+
+const buildToc = () => {
+  if (!contentRef.value) return
+  const used = new Set<string>()
+  toc.value = Array.from(contentRef.value.querySelectorAll<HTMLHeadingElement>('h2, h3')).map(heading => {
+    let id = heading.id || slugify(heading.textContent || '')
+    for (let n = 2; used.has(id); n++) id = `${heading.id || slugify(heading.textContent || '')}-${n}`
+    used.add(id)
+    heading.id = id
+    return { id, text: heading.textContent?.trim() || '', level: Number(heading.tagName[1]) }
+  })
+}
+
+const scrollToHeading = (id: string) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  history.replaceState(history.state, '', `#${id}`)
+  if (tocRef.value && !window.matchMedia('(min-width: 1024px)').matches) tocRef.value.open = false
+}
+
 const formatDate = (dateString: string): string => {
   const date = new Date(dateString)
   return date.toLocaleDateString('en-US', {
@@ -374,13 +429,34 @@ watch(() => props.slug, loadPost)
 watch(post, async () => {
   if (post.value) {
     await nextTick()
+    buildToc()
     applyHighlighting()
+    await nextTick()
+    if (tocRef.value) tocRef.value.open = window.matchMedia('(min-width: 1024px)').matches
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
     await renderMermaidDiagrams()
   }
 })
 </script>
 
 <style scoped>
+/* Keep headings clear of the sticky site header when jumped to */
+.prose :deep(:is(h2, h3)) {
+  scroll-margin-top: 5rem;
+}
+
+.toc summary {
+  list-style: none;
+}
+
+.toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc[open] .toc-chevron {
+  transform: rotate(180deg);
+}
+
 /* Override prose styles for code blocks */
 .prose :deep(pre) {
   margin: 0;
