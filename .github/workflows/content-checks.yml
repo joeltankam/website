@@ -19,6 +19,9 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - name: Report Markdown lint
+        run: npm run check:markdown
+        continue-on-error: true
       - name: Report spelling
         run: npm run check:spelling
         continue-on-error: true

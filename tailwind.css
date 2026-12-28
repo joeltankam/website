@@ -1,5 +1,9 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @plugin "@tailwindcss/typography";
+@source "./index.html";
+@source "./src";
+@source "./public";
+@source not "./src/**/AGENTS.md";
 
 @theme {
   /* 

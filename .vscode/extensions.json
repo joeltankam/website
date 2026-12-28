@@ -3,6 +3,8 @@
     "Vue.volar",
     "bradlc.vscode-tailwindcss",
     "streetsidesoftware.code-spell-checker",
-    "github.vscode-github-actions"
+    "github.vscode-github-actions",
+    "editorconfig.editorconfig",
+    "davidanson.vscode-markdownlint"
   ]
 }

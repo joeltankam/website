@@ -11,6 +11,7 @@
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
     "type-check": "vue-tsc --noEmit",
+    "check:markdown": "markdownlint-cli2",
     "check:spelling": "cspell --no-progress",
     "check:links": "node scripts/check-links.mjs"
   },
@@ -29,6 +30,7 @@
     "@vitejs/plugin-vue": "^6.1.2",
     "buffer": "^6.0.3",
     "cspell": "^10.7.0",
+    "markdownlint-cli2": "^0.25.0",
     "tailwindcss": "^4.3.5",
     "terser": "^5.51.4",
     "typescript": "^5.9.3",

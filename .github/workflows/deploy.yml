@@ -4,9 +4,25 @@ on:
   push:
     branches:
       - master
+    paths:
+      - 'src/**'
+      - '!src/**/AGENTS.md'
+      - 'public/**'
+      - 'plugins/**'
+      - 'index.html'
+      - 'tailwind.css'
+      - 'site.config.ts'
+      - 'vite.config.js'
+      - 'tsconfig.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.node-version'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: read

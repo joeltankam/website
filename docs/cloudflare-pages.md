@@ -1,19 +1,22 @@
 # Cloudflare Pages Deployment
 
-Deployment via GitHub Actions. Push to `master` triggers auto-deploy.
+GitHub Actions deploys automatically when a push to `master` touches site source, public assets, build plugins, build or dependency configuration, or the deployment workflow itself. Documentation, agent guidance, and standalone lint configuration do not trigger deployment on their own.
+
+To deploy manually, open **Actions → Deploy to Cloudflare Pages → Run workflow** and select `master`.
 
 ## Configuration
 
 ### Cloudflare Credentials
 
 - **Account ID**: From Cloudflare dashboard (right sidebar)
-- **API Token**: From https://dash.cloudflare.com/profile/api-tokens
+- **API Token**: From the [Cloudflare API tokens page](https://dash.cloudflare.com/profile/api-tokens)
   - Template: Edit Cloudflare Workers
   - Permission: Account → Cloudflare Pages → Edit
 
 ### GitHub Secrets
 
 Repository secrets required:
+
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
 
@@ -29,6 +32,8 @@ Repository secrets required:
 See [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
 Process: check out the repository, set up Node, run `npm ci` and `npm run build`, then deploy `dist` with Wrangler.
+
+Update the workflow's path filter when adding or moving a production build input. Changes to `package.json` or `package-lock.json` trigger deployment because build dependencies are installed from them.
 
 ## Domain
 
