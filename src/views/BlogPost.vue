@@ -26,7 +26,8 @@
     </div>
 
     <!-- Post Content -->
-    <div v-else class="page-article">
+    <div v-else class="page-article" :class="hasToc ? 'lg:grid lg:max-w-7xl lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-10' : ''">
+      <div class="min-w-0">
       <article 
         class="sm:overflow-hidden sm:rounded-xl sm:border sm:border-primary-100 sm:bg-white sm:shadow-sm"
         itemscope 
@@ -78,11 +79,11 @@
 
         <!-- Post Content -->
         <div class="pt-6 pb-8 sm:px-8 lg:px-10 lg:pb-10">
-          <!-- Table of contents: collapsed on phones, expanded from lg -->
+          <!-- Table of contents (small screens): collapsed by default; a sidebar takes over from lg -->
           <details
-            v-if="toc.length > 1"
+            v-if="hasToc"
             ref="tocRef"
-            class="toc mb-8 rounded-lg border border-primary-100 bg-primary-50/50"
+            class="toc mb-8 rounded-lg border border-primary-100 bg-primary-50/50 lg:hidden"
           >
             <summary class="flex cursor-pointer items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-primary-900">
               On this page
@@ -146,12 +147,36 @@
           description="Subscribe to get notified when I publish new posts."
         />
       </div>
+      </div>
+
+      <!-- Table of contents (large screens) -->
+      <aside v-if="hasToc" class="hidden lg:block" aria-label="Table of contents">
+        <nav class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-primary-900">On this page</p>
+          <ol class="space-y-1 border-l border-primary-100 text-sm">
+            <li v-for="item in toc" :key="item.id">
+              <a
+                :href="`#${item.id}`"
+                class="-ml-px block border-l-2 py-1 transition-colors"
+                :class="[
+                  item.level === 3 ? 'pl-6' : 'pl-3',
+                  activeId === item.id
+                    ? 'border-primary-600 font-medium text-primary-700'
+                    : 'border-transparent text-gray-600 hover:border-gray-300 hover:text-gray-900'
+                ]"
+                :aria-current="activeId === item.id ? 'location' : undefined"
+                @click.prevent="scrollToHeading(item.id)"
+              >{{ item.text }}</a>
+            </li>
+          </ol>
+        </nav>
+      </aside>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted, nextTick, computed } from 'vue'
+import { ref, watch, onMounted, onUnmounted, nextTick, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getPostBySlug, generateShareUrl, type BlogPost } from '../utils/blog'
 import { useSeo } from '../composables/useSeo'
@@ -241,6 +266,18 @@ interface TocItem {
 }
 
 const toc = ref<TocItem[]>([])
+const hasToc = computed(() => toc.value.length > 1)
+const activeId = ref('')
+
+const updateActiveHeading = () => {
+  let current = toc.value[0]?.id ?? ''
+  for (const item of toc.value) {
+    const el = document.getElementById(item.id)
+    if (el && el.getBoundingClientRect().top <= 120) current = item.id
+    else break
+  }
+  activeId.value = current
+}
 
 // Computed current URL
 const currentUrl = computed(() => {
@@ -395,7 +432,7 @@ const buildToc = () => {
 const scrollToHeading = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   history.replaceState(history.state, '', `#${id}`)
-  if (tocRef.value && !window.matchMedia('(min-width: 1024px)').matches) tocRef.value.open = false
+  if (tocRef.value) tocRef.value.open = false
 }
 
 const formatDate = (dateString: string): string => {
@@ -422,7 +459,9 @@ const sharePost = (platform: string) => {
 
 onMounted(() => {
   loadPost()
+  window.addEventListener('scroll', updateActiveHeading, { passive: true })
 })
+onUnmounted(() => window.removeEventListener('scroll', updateActiveHeading))
 watch(() => props.slug, loadPost)
 
 // Watch for post changes and apply highlighting
@@ -431,10 +470,9 @@ watch(post, async () => {
     await nextTick()
     buildToc()
     applyHighlighting()
-    await nextTick()
-    if (tocRef.value) tocRef.value.open = window.matchMedia('(min-width: 1024px)').matches
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
     await renderMermaidDiagrams()
+    updateActiveHeading()
   }
 })
 </script>
