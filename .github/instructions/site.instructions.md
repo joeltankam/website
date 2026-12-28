@@ -1,7 +1,7 @@
 ---
-applyTo: "src/**"
+applyTo: "src/**/*"
 ---
 
-# Site source
+# Vue site source
 
-- Follow the [site source guidance](../../src/AGENTS.md). For routing, metadata, or Markdown changes, verify affected pages and generated sitemap or feed output as applicable.
+Read [src/AGENTS.md](../../src/AGENTS.md). Verify affected routes and relevant generated output after routing, metadata, or Markdown rendering changes.

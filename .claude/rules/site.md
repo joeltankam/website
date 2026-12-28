@@ -3,6 +3,6 @@ paths:
   - "src/**/*"
 ---
 
-# Site source
+# Vue site source
 
 @../../src/AGENTS.md

@@ -1,3 +1,3 @@
-# Repository guidance for Claude
+# Claude Code
 
 @AGENTS.md

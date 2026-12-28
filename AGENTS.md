@@ -1,14 +1,15 @@
 # Repository guidance
 
+This is a personal Vue 3, TypeScript, Vite, and Tailwind CSS site deployed to Cloudflare Pages.
+
 ## Setup and checks
 
-- Use the Node version in `.node-version` and install with `npm ci`. Keep `package-lock.json` in sync with dependency changes.
-- Run `npm run type-check` and `npm run build` for site changes; use `npm run dev` to preview.
-- Run `npm run check:markdown` for Markdown changes.
+- Use the Node version in [.node-version](.node-version) and install with `npm ci`. Keep `package-lock.json` in sync with dependency changes.
+- For site changes, run `npm run type-check` and `npm run build`; preview with `npm run dev`. For Markdown changes, run `npm run check:markdown`.
+- Start with the [maintenance guides](docs/README.md). Before editing under `src/`, read [src/AGENTS.md](src/AGENTS.md), including when starting the session at the repository root.
 
-## Site boundaries
+## Content and production
 
-- This is a personal Vue/Vite site. Do not create or publish personal content without explicit approval.
+- Do not create or publish personal content without explicit approval. Keep local fixtures and unpublished drafts out of Git.
 - Preserve public URLs, feed formats, and integration behavior unless a change is approved.
-- Pushes to `master` that touch deployment inputs can publish to production. Keep unapproved visual changes and local content fixtures out of that branch.
-- Start with the [maintenance guides](docs/README.md). For site source, also follow the [source guidance](src/AGENTS.md).
+- Use a working branch for changes that are not approved for production. Every push to `master` runs verification; changes to [deployment inputs](docs/cloudflare-pages.md) can publish automatically.
