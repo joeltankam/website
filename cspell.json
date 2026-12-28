@@ -1,0 +1,25 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "files": ["*.md", "docs/**/*.md", "src/**/*.md", "src/**/*.vue", "index.html"],
+  "ignoreRegExpList": [
+    "Urls",
+    "/\\b(?:class|d|viewBox|integrity|itemprop|itemtype)=\"[^\"]*\"/g",
+    "/\\b(?:R_kgDO|DIC_kwDO)[A-Za-z0-9]+/g"
+  ],
+  "words": [
+    "Bluesky",
+    "Buttondown",
+    "Darija",
+    "doomscrolling",
+    "frontmatter",
+    "Générale",
+    "Giscus",
+    "Joël",
+    "joeltankam",
+    "onhover",
+    "Société",
+    "Tankam",
+    "Volar"
+  ]
+}

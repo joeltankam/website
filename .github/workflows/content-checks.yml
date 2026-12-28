@@ -1,0 +1,27 @@
+name: Content checks (advisory)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Report spelling
+        run: npm run check:spelling
+        continue-on-error: true
+      - name: Report links
+        run: npm run check:links
+        continue-on-error: true

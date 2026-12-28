@@ -10,7 +10,9 @@
     "dev": "vite",
     "build": "vue-tsc && vite build",
     "preview": "vite preview",
-    "type-check": "vue-tsc --noEmit"
+    "type-check": "vue-tsc --noEmit",
+    "check:spelling": "cspell --no-progress",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -26,6 +28,7 @@
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
     "buffer": "^6.0.3",
+    "cspell": "^10.7.0",
     "tailwindcss": "^4.3.5",
     "terser": "^5.51.4",
     "typescript": "^5.9.3",

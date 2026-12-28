@@ -17,3 +17,10 @@ The dev server defaults to `http://localhost:5173`. The production preview serve
 [site.config.ts](../site.config.ts) contains defaults for the site's hostname, metadata, social profiles, and Buttondown username. The deployment workflow sets `VITE_HOSTNAME` for the build. Generated feeds and the sitemap use the configured hostname; page metadata may instead use the browser's origin.
 
 VS Code offers the [workspace extension recommendations](../.vscode/extensions.json). Shared agent guidance lives in [AGENTS.md](../AGENTS.md); [CLAUDE.md](../CLAUDE.md) imports it for Claude environments that load that file.
+
+## Advisory content checks
+
+- `npm run check:spelling` checks Markdown, Vue files, and the HTML entry point. Add intentional names and terms to [cspell.json](../cspell.json) rather than disabling the check for a whole file.
+- `npm run check:links` checks static links and assets in those same sources. It reports missing local targets and definite HTTP errors separately from fetch failures, authentication, and rate limits. It does not evaluate runtime link expressions or validate fragment IDs.
+
+The [content checks workflow](../.github/workflows/content-checks.yml) runs these commands separately from deployment. The checks report findings without blocking GitHub Actions or Cloudflare deployments.
