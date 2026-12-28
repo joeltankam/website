@@ -23,7 +23,7 @@
         :class="[
           'w-10 h-10 rounded-lg font-medium transition-all',
           page === currentPage
-            ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-lg'
+            ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-sm'
             : 'bg-white text-gray-700 hover:bg-primary-50 border border-gray-200'
         ]"
       >

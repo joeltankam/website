@@ -4,29 +4,29 @@
     <div id="particles-js" class="absolute inset-0"></div>
     
     <!-- Content -->
-    <div class="relative z-10 min-h-screen flex items-center justify-center px-6 py-12">
-      <div class="max-w-4xl w-full">
+    <div class="relative z-10 min-h-screen flex items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+      <div class="max-w-5xl w-full">
         <!-- Main Card -->
-        <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-2xl p-8 md:p-12 border border-primary-100 transition-all duration-700 ease-out">
+        <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-md px-6 py-10 sm:p-12 lg:px-16 lg:py-16 border border-primary-100">
           <div class="mb-8">
-            <p class="text-2xl text-primary-400 mb-2">Hi, I'm</p>
-            <h1 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
+            <p class="text-xl sm:text-2xl text-primary-400 mb-2">Hi, I'm</p>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
               {{ siteConfig.author }}
             </h1>
-            <p class="text-xl text-gray-600 leading-relaxed mb-6">
+            <p class="text-lg sm:text-xl text-gray-600 leading-relaxed mb-6">
               I'm a Software Engineer currently based in <span class="text-primary-600 font-semibold">Paris, France</span>.
               I mostly work on scalable systems and developer tools, with a little passion for the .NET ecosystem.
               I've also spent some time raging on JavaScript quirks and promoting TypeScript supremacy.
               On my blog, I write about software engineering, technology, and all the good stuff — hopefully you'll find my posts interesting.
             </p>
-            <p class="text-lg text-gray-600 mb-6">
+            <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-6">
               When I'm not coding, which is actually very often, you'll find me solo traveling, exploring museums, reading books, watching cycling races and football games, 
               or diving into whichever passion I have at the moment.
             </p>
-            <div class="mb-8 flex gap-4">
+            <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <router-link 
                 to="/blog"
-                class="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+                class="inline-flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-colors duration-200 shadow-sm"
               >
                 <span>Read My Blog</span>
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,7 +36,7 @@
               
               <router-link 
                 to="/about"
-                class="inline-flex items-center space-x-2 px-6 py-3 bg-white/80 text-primary-600 font-medium rounded-xl hover:bg-white border-2 border-primary-200 hover:border-primary-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+                class="inline-flex items-center justify-center space-x-2 px-6 py-3 bg-white/80 text-primary-600 font-medium rounded-xl hover:bg-white border-2 border-primary-200 hover:border-primary-600 transition-colors duration-200 shadow-sm"
               >
                 <span>About Me</span>
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -52,7 +52,7 @@
           <!-- Social Links -->
           <div class="flex flex-wrap gap-3">
             <a :href="`https://github.com/${siteConfig.social.github}`" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-gray-900 hover:bg-white transition-all duration-300 shadow-md hover:shadow-lg group">
+              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-gray-900 hover:bg-white transition-colors duration-200 shadow-sm group">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="fill-current h-5 w-5 text-gray-700 group-hover:text-gray-900 transition-colors">
                 <title>GitHub</title>
                 <path
@@ -63,7 +63,7 @@
             
             <!--
             <a :href="`https://x.com/${siteConfig.social.twitter}`" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-black hover:bg-white transition-all duration-300 shadow-md hover:shadow-lg group">
+              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-black hover:bg-white transition-colors duration-200 shadow-sm group">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="fill-current h-5 w-5 text-gray-700 group-hover:text-black transition-colors">
                 <title>X (formerly Twitter)</title>
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -73,7 +73,7 @@
             -->
             
             <a :href="`https://bsky.app/profile/${siteConfig.social.bluesky}`" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-blue-500 hover:bg-white transition-all duration-300 shadow-md hover:shadow-lg group">
+              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-blue-500 hover:bg-white transition-colors duration-200 shadow-sm group">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="fill-current h-5 w-5 text-blue-500 group-hover:text-blue-600 transition-colors">
                 <title>Bluesky</title>
                 <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/>
@@ -82,7 +82,7 @@
             </a>
             
             <a :href="`https://www.linkedin.com/in/${siteConfig.social.linkedin}/`" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-primary-600 hover:bg-white transition-all duration-300 shadow-md hover:shadow-lg group">
+              class="inline-flex items-center space-x-2 px-4 py-2 bg-white/50 border-2 border-primary-200 rounded-xl hover:border-primary-600 hover:bg-white transition-colors duration-200 shadow-sm group">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="fill-current h-5 w-5 text-primary-500 group-hover:text-primary-600 transition-colors">
                 <title>LinkedIn</title>
                 <path
@@ -128,25 +128,28 @@ onMounted(() => {
   // Get primary-500 color from CSS variable
   const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim() || '#3b82f6'
   
+  const isSmallScreen = window.matchMedia('(max-width: 640px)').matches
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   // Initialize particles.js if available
   if (typeof (window as any).particlesJS !== 'undefined') {
     (window as any).particlesJS('particles-js', {
       particles: {
-        number: { value: 80, density: { enable: true, value_area: 800 } },
+        number: { value: isSmallScreen ? 35 : 70, density: { enable: true, value_area: 900 } },
         color: { value: primaryColor },
         shape: { type: 'circle' },
-        opacity: { value: 0.5, random: false },
+        opacity: { value: 0.4, random: false },
         size: { value: 3, random: true },
         line_linked: {
           enable: true,
           distance: 150,
           color: primaryColor,
-          opacity: 0.4,
+          opacity: 0.3,
           width: 1
         },
         move: {
-          enable: true,
-          speed: 2,
+          enable: !prefersReducedMotion,
+          speed: 0.6,
           direction: 'none',
           random: false,
           straight: false,
@@ -157,15 +160,15 @@ onMounted(() => {
       interactivity: {
         detect_on: 'window',
         events: {
-          onhover: { enable: true, mode: 'repulse' },
-          onclick: { enable: true, mode: 'push' },
+          onhover: { enable: !isSmallScreen && !prefersReducedMotion, mode: 'grab' },
+          onclick: { enable: false, mode: 'push' },
           resize: true
         },
         modes: {
           grab: {
-            distance: 400,
+            distance: 160,
             line_linked: {
-              opacity: 1
+              opacity: 0.5
             }
           },
           bubble: {

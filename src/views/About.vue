@@ -1,12 +1,12 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-100">
     <!-- Navigation Header -->
-    <header class="bg-white/80 backdrop-blur-sm shadow-lg border-b border-primary-100 sticky top-0 z-10">
-      <div class="max-w-6xl mx-auto px-6 py-4">
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-primary-100 sticky top-0 z-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div class="flex items-center justify-between">
           <router-link 
             to="/" 
-            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -22,7 +22,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-6 py-12">
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <!-- Breadcrumb -->
       <Breadcrumb 
         :items="breadcrumbItems"
@@ -30,8 +30,8 @@
       />
       
       <!-- Hero Section -->
-      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 lg:p-12 shadow-2xl border border-primary-100 mb-8">
-        <h1 class="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
+      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 sm:p-8 lg:p-12 shadow-md border border-primary-100 mb-8">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
           About Me
         </h1>
         
@@ -42,7 +42,7 @@
             :alt="`${siteConfig.author} - Software Engineer based in Paris, France`"
             loading="lazy"
             @click="showZoomedImage = true"
-            class="float-left mr-6 mb-4 w-80 h-80 rounded-2xl object-cover shadow-lg border-4 border-primary-100 cursor-pointer hover:scale-105 transition-transform duration-300"
+            class="mx-auto mb-6 w-56 h-56 sm:float-left sm:mx-0 sm:mr-6 sm:mb-4 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-2xl object-cover shadow-sm border-4 border-primary-100 cursor-pointer transition-transform duration-200"
           />
           
           <p>
@@ -73,7 +73,7 @@
       </div>
 
       <!-- Skills & Technologies -->
-      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 lg:p-12 shadow-2xl border border-primary-100 mb-8">
+      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 sm:p-8 lg:p-12 shadow-md border border-primary-100 mb-8">
         <h2 class="text-3xl font-bold text-gray-800 mb-6">Skills & Technologies</h2>
         
         <div class="space-y-4">
@@ -112,7 +112,7 @@
       </div>
 
       <!-- Experience -->
-      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 lg:p-12 shadow-2xl border border-primary-100 mb-8">
+      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 sm:p-8 lg:p-12 shadow-md border border-primary-100 mb-8">
         <h2 class="text-3xl font-bold text-gray-800 mb-6">Professional Experience</h2>
         
         <div class="space-y-6">
@@ -169,7 +169,7 @@
       </div>
 
       <!-- Contact -->
-      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 lg:p-12 shadow-2xl border border-primary-100">
+      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 sm:p-8 lg:p-12 shadow-md border border-primary-100">
         <h2 class="text-3xl font-bold text-gray-800 mb-6">Let's Connect</h2>
         
         <p class="text-gray-600 mb-6">
@@ -234,7 +234,7 @@
         src="/assets/images/me.jpg" 
         :alt="`${siteConfig.author} - Software Engineer based in Paris, France`"
         loading="eager"
-        class="max-w-full max-h-full rounded-2xl shadow-2xl"
+        class="max-w-full max-h-full rounded-2xl shadow-md"
       />
     </div>
   </div>

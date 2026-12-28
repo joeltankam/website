@@ -1,12 +1,12 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-100">
     <!-- Navigation Header -->
-    <header class="bg-white/80 backdrop-blur-sm shadow-lg border-b border-primary-100 sticky top-0 z-10">
-      <div class="max-w-6xl mx-auto px-6 py-4">
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-primary-100 sticky top-0 z-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div class="flex items-center justify-between">
           <router-link 
             to="/" 
-            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -23,7 +23,7 @@
     </header>
 
     <!-- Blog Posts -->
-    <main class="max-w-7xl mx-auto px-6 py-12">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <!-- Breadcrumb -->
       <Breadcrumb 
         :items="breadcrumbItems"
@@ -230,9 +230,9 @@
               v-for="(post, index) in paginatedPosts" 
               :key="post.slug"
               :class="[
-                'group bg-white/70 backdrop-blur-sm rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-500 border hover:-translate-y-2',
+                'group bg-white/70 backdrop-blur-sm rounded-2xl overflow-hidden hover:shadow-md transition-all duration-200 border hover:-translate-y-0.5',
                 index === 0 && currentPage === 1 && !searchQuery && selectedTags.length === 0 && isPostRecent(post.frontmatter.date)
-                  ? 'border-primary-400 border-2 shadow-xl bg-gradient-to-br from-white/90 to-primary-50/70'
+                  ? 'border-primary-400 border-2 shadow-sm bg-gradient-to-br from-white/90 to-primary-50/70'
                   : 'border-primary-100 hover:border-primary-300'
               ]"
             >
@@ -248,7 +248,7 @@
                       :key="tag"
                       @click="toggleTag(tag)"
                       :class="[
-                        'px-2 py-1 text-xs font-medium rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer',
+                        'px-2 py-1 text-xs font-medium rounded-full shadow-md hover:shadow-sm transition-all cursor-pointer',
                         selectedTags.includes(tag)
                           ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white'
                           : 'bg-gradient-to-r from-primary-500 to-secondary-500 text-white hover:from-primary-600 hover:to-secondary-600'
@@ -274,7 +274,7 @@
                   <router-link 
                     v-if="index === 0 && !searchQuery && selectedTags.length === 0"
                     :to="`/post/${post.slug}`"
-                    class="inline-flex items-center space-x-2 px-5 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white text-sm font-medium rounded-lg hover:from-primary-700 hover:to-secondary-700 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
+                    class="inline-flex items-center space-x-2 px-5 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white text-sm font-medium rounded-lg hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-md hover:shadow-sm"
                   >
                     <span>Read Article</span>
                     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -291,7 +291,7 @@
 
           <!-- No Filtered Results State -->
           <div v-else-if="!loading && filteredPosts.length === 0 && allPosts.length > 0" class="text-center py-20">
-            <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-primary-200 shadow-lg">
+            <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-primary-200 shadow-sm">
               <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -303,7 +303,7 @@
               </p>
               <button
                 @click="clearFilters"
-                class="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer"
+                class="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
               >
                 <span>Clear All Filters</span>
               </button>
@@ -356,7 +356,7 @@
 
       <!-- No Posts State -->
       <div v-else-if="!loading && allPosts.length === 0" class="text-center py-20">
-        <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-primary-200 shadow-lg">
+        <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-primary-200 shadow-sm">
           <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>

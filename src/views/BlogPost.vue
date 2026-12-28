@@ -1,12 +1,12 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-100">
     <!-- Navigation Header -->
-    <header class="bg-white/80 backdrop-blur-sm shadow-lg border-b border-primary-100 sticky top-0 z-10 transition-all duration-300">
-      <div class="max-w-6xl mx-auto px-6 py-4">
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-primary-100 sticky top-0 z-10 transition-all duration-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div class="flex items-center justify-between">
           <router-link 
             to="/blog" 
-            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-medium rounded-xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-200 shadow-sm hover:shadow-md"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -17,7 +17,7 @@
           <!-- Dynamic content that appears when scrolled -->
           <div 
             v-if="post && isScrolled"
-            class="text-right flex-1 mx-4 overflow-hidden transition-all duration-300"
+            class="text-right flex-1 mx-4 overflow-hidden transition-all duration-200"
           >
             <h2 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent truncate">
               {{ post.frontmatter.title }}
@@ -39,7 +39,7 @@
 
     <!-- Error State -->
     <div v-else-if="!post" class="max-w-4xl mx-auto px-6 py-20 text-center">
-      <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-red-200 shadow-lg">
+      <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-12 border border-red-200 shadow-sm">
         <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
@@ -53,7 +53,7 @@
     </div>
 
     <!-- Post Content -->
-    <main v-else class="max-w-5xl mx-auto px-6 py-12">
+    <main v-else class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <!-- Breadcrumb -->
       <Breadcrumb 
         v-if="post"
@@ -62,7 +62,7 @@
       />
       
       <article 
-        class="bg-white/70 backdrop-blur-sm rounded-2xl overflow-hidden shadow-2xl border border-primary-100"
+        class="bg-white/70 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-primary-100"
         itemscope 
         itemtype="https://schema.org/BlogPosting"
       >
@@ -131,7 +131,7 @@
                 :key="platform.name"
                 @click="sharePost(platform.key)"
                 :title="`Share on ${platform.name}`"
-                class="p-2 rounded-lg text-white hover:scale-110 transform transition-all duration-200"
+                class="p-2 rounded-lg text-white transform transition-all duration-200"
                 :class="platform.bgColor"
               >
                 <div class="w-4 h-4 flex items-center justify-center">
