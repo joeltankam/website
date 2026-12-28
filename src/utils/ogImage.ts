@@ -28,19 +28,21 @@ export function generateOGImage(options: OGImageOptions): string {
   canvas.width = width
   canvas.height = height
   
-  // Gradient background matching the site's name and primary buttons
-  const gradient = ctx.createLinearGradient(0, 0, width, height)
+  // White background with a thin brand-gradient accent bar
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, 0, width, height)
+  const gradient = ctx.createLinearGradient(0, 0, width, 0)
   gradient.addColorStop(0, '#1d4ed8') // primary-700
   gradient.addColorStop(1, '#4338ca') // secondary-700
   ctx.fillStyle = gradient
-  ctx.fillRect(0, 0, width, height)
+  ctx.fillRect(0, 0, width, 12)
   
   // Content area with padding
   const padding = 80
   const contentWidth = width - (padding * 2)
   
   // Title
-  ctx.fillStyle = '#ffffff'
+  ctx.fillStyle = '#1e3a8a' // primary-900
   ctx.font = 'bold 72px system-ui, -apple-system, sans-serif'
   ctx.textBaseline = 'top'
   
@@ -76,7 +78,7 @@ export function generateOGImage(options: OGImageOptions): string {
   // Description
   if (options.description) {
     ctx.font = '32px system-ui, -apple-system, sans-serif'
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'
+    ctx.fillStyle = '#4b5563' // gray-600
     
     // Word wrap for description
     const descWords = options.description.split(' ')
@@ -120,13 +122,13 @@ export function generateOGImage(options: OGImageOptions): string {
       const tagWidth = metrics.width + (tagPadding * 2)
       
       // Tag background
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.2)'
+      ctx.fillStyle = '#eff6ff' // primary-50
       ctx.beginPath()
       ctx.roundRect(xOffset, yOffset, tagWidth, tagHeight, 20)
       ctx.fill()
       
       // Tag text
-      ctx.fillStyle = '#ffffff'
+      ctx.fillStyle = '#1d4ed8' // primary-700
       ctx.fillText(tagText, xOffset + tagPadding, yOffset + 10)
       
       xOffset += tagWidth + 15
@@ -141,14 +143,14 @@ export function generateOGImage(options: OGImageOptions): string {
   // Author
   if (options.author) {
     ctx.font = 'bold 28px system-ui, -apple-system, sans-serif'
-    ctx.fillStyle = '#ffffff'
+    ctx.fillStyle = '#111827' // gray-900
     ctx.fillText(options.author, padding, footerY)
   }
   
   // Date
   if (options.date) {
     ctx.font = '24px system-ui, -apple-system, sans-serif'
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'
+    ctx.fillStyle = '#6b7280' // gray-500
     const dateText = new Date(options.date).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
